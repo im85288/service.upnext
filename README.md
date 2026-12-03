@@ -33,7 +33,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.5.0 (2026-12-03)
 - Bring back the popup from before 1.4.0 as a third popup style, Classic: a bar across the top of the screen with the next episode's still, details and end time, which leaves the end of the episode in view. Requested by @level0dev in #404 (@im85288)
 - Update Italian translation (@manthock)
 
