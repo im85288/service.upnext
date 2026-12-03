@@ -6,7 +6,7 @@
 
 import unittest
 import AddonSignals
-from resources.lib import utils
+import utils
 
 xbmc = __import__('xbmc')
 xbmcaddon = __import__('xbmcaddon')

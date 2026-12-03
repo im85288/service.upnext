@@ -31,7 +31,7 @@ jobs:
       run: python -m tox -q -e flake8,py
       if: always()
     - name: Run pylint
-      run: python -m pylint resources/lib/
+      run: python -m pylint resources/lib/*.py
       if: always()
     - name: Compare translations
       run: make check-translations
