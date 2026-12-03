@@ -8,8 +8,9 @@ import xml.etree.ElementTree as ET
 import pytest
 
 SKIN = os.path.join('resources', 'skins', 'default', '1080i')
-POPUPS = ['script-upnext-upnext.xml', 'script-upnext-upnext-simple.xml',
-          'script-upnext-stillwatching.xml', 'script-upnext-stillwatching-simple.xml']
+POPUPS = ['script-upnext-upnext.xml', 'script-upnext-upnext-simple.xml', 'script-upnext-upnext-classic.xml',
+          'script-upnext-stillwatching.xml', 'script-upnext-stillwatching-simple.xml',
+          'script-upnext-stillwatching-classic.xml']
 LONG = {'30054', '30055', '30056'}  # m:ss labels
 SECONDS = {'30036', '30037', '30035', '30050'}  # labels counting seconds, including the credits countdown
 OVER_A_MINUTE = 'Integer.IsGreater(Window.Property(remaining),59)'
@@ -44,7 +45,8 @@ def test_each_label_shows_on_its_own_side_of_a_minute(name):
     assert found
 
 
-@pytest.mark.parametrize('name', ['script-upnext-upnext.xml', 'script-upnext-upnext-simple.xml'])
+@pytest.mark.parametrize('name', ['script-upnext-upnext.xml', 'script-upnext-upnext-simple.xml',
+                                  'script-upnext-upnext-classic.xml'])
 def test_credits_countdown_over_a_minute_uses_minutes(name):
     # A minute-and-seconds label must be able to show while the credits countdown runs
     visibles = [control.findtext('visible') or '' for control in controls(name) if '30055' in label_ids(control)]

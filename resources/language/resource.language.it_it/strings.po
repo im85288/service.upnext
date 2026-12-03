@@ -317,7 +317,7 @@ msgid "Test Skip button"
 msgstr "Prova il pulsante Salta"
 
 msgctxt "#30900"
-msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Simple shows a compact popup."
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
 msgstr "La modalità Decorata mostra il prossimo episodio sopra il video oscurato: il logo della serie, i dettagli dell'episodio, la trama e un'immagine. La modalità Semplice mostra un popup compatto."
 
 msgctxt "#30901"
