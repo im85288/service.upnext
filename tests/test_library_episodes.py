@@ -153,7 +153,7 @@ def test_next_playlist_item_fills_in_missing_details(kodi):
         {'label': 'Current', 'id': 7},
         {'label': 'Home video', 'id': 8, 'season': -1, 'episode': -1},
     ]
-    item = library_api().get_next_in_playlist(1)
+    item = api.playlist_item_as_episode(api.playlist_item(1))
     assert item['title'] == 'Home video'
     assert item['episodeid'] == 8
     assert item['tvshowid'] == -1
@@ -163,13 +163,13 @@ def test_next_playlist_item_fills_in_missing_details(kodi):
 
 def test_next_playlist_item_keeps_library_details(kodi):
     kodi.playlist_items = [{}, {'label': 'x', 'title': 'Pilot', 'id': 8, 'tvshowid': 10, 'season': 1, 'episode': 2}]
-    item = library_api().get_next_in_playlist(1)
+    item = api.playlist_item_as_episode(api.playlist_item(1))
     assert (item['title'], item['tvshowid'], item['season'], item['episode']) == ('Pilot', 10, 1, 2)
 
 
 def test_end_of_playlist_has_no_next_item(kodi):
     kodi.playlist_items = [{'label': 'Only', 'id': 7}]
-    assert library_api().get_next_in_playlist(1) is None
+    assert api.playlist_item(1) is None
 
 
 def make_play_item(monkeypatch, api_instance, playlist_size=0, playlist_position=0, last_file='S01E01.mkv'):
