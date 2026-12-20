@@ -35,7 +35,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.5.1 (2026-12-20)
 - Show the playlist's next item in the popup when it isn't the add-on's next episode, for example after the playlist changed since the add-on sent its data, and update an open popup when the playlist's next item changes. Reported by @Serph91P in #409 (@im85288)
 
 ### v1.5.0 (2026-12-03)
