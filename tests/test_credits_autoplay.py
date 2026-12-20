@@ -4,6 +4,7 @@
 import pytest
 import api
 import playbackmanager
+import popup as popup_module
 import upnext
 import watchtimer
 from datetime import datetime, timedelta
@@ -43,9 +44,11 @@ def test_notification_time_keeps_priority_without_changing_credits_start(monkeyp
 @pytest.fixture
 def run_credits(monkeypatch):
     def run(action=None, offset=120, delay=6, mode=0, source='addon', queued=False, still=False, pause=False,
-            replace=False, runtime=None, timed=False, late=None, pause_until_next=False, switched_mode=None):
+            replace=False, runtime=None, timed=False, late=None, pause_until_next=False, switched_mode=None,
+            playlist_edit=None):
         events, popups = [], []
-        clock = Stub(time=120.0, ticks=0, active=True, file='current.mkv', replaced=None, window={}, error=None)
+        clock = Stub(time=120.0, ticks=0, active=True, file='current.mkv', replaced=None, window={}, error=None,
+                     playlist_checks=[])
         state = Stub(playing_next=False, queued=False, track=True, include_watched=True,
                      current_episode_id='current', play_mode=mode, played_in_a_row=1, pause=False,
                      watch_timer=WatchTimer())
@@ -153,10 +156,19 @@ def run_credits(monkeypatch):
             def play_addon_item(self):
                 events.append('addon-next')
 
+        def updated_playlist_episode():
+            # The user puts another item next in the playlist a little after the popup opened
+            clock.playlist_checks.append(clock.time)
+            if playlist_edit and clock.ticks >= 4 and not clock.window.get('edited'):
+                clock.window['edited'] = True
+                return playlist_edit
+            return None
+
         class Manager(playbackmanager.PlaybackManager):
             def __init__(self):
                 self.api, self.player, self.state = Api(), player, state
-                self.play_item = Stub(get_next=lambda: ({'episodeid': 'next', 'playcount': 0, 'runtime': runtime}, source))
+                self.play_item = Stub(get_next=lambda: ({'episodeid': 'next', 'playcount': 0, 'runtime': runtime}, source),
+                                      updated_playlist_episode=updated_playlist_episode)
 
             def log(self, *args):
                 pass
@@ -337,3 +349,33 @@ def test_switching_to_stop_during_the_credits_countdown_still_advances(run_credi
     assert events.count('addon-next') == 1
     assert 'stop' not in events
     assert 126 <= clock.time <= 126.5
+
+
+def test_playlist_edit_while_the_popup_is_open_shows_the_new_next_item(run_credits):
+    inserted = {'title': 'Inserted episode', 'episodeid': -1, 'season': 1, 'episode': 3, 'playcount': 0}
+    events, _, clock, popup = run_credits(source='playlist', playlist_edit=inserted)
+    assert popup.item is inserted
+    assert popup.properties['title'] == 'Inserted episode'
+    assert events.count('playlist-next') == 1
+    # About once a second, not on every pass of the popup's loop
+    assert len(clock.playlist_checks) >= 3
+    assert all(later - earlier >= 1 for earlier, later in zip(clock.playlist_checks, clock.playlist_checks[1:]))
+
+
+@pytest.mark.parametrize('source', ['addon', 'library'])
+def test_popup_only_follows_the_playlist_when_the_playlist_plays_next(run_credits, source):
+    _, _, clock, popup = run_credits(source=source, playlist_edit={'title': 'Inserted episode'})
+    assert clock.playlist_checks == []
+    assert popup.item['episodeid'] == 'next'
+
+
+@pytest.mark.parametrize('runtime,endtime', [(None, ''), (1500, '00:25')])
+def test_playlist_edit_shows_the_new_items_end_time(run_credits, monkeypatch, runtime, endtime):
+    # Without a credits countdown the popup shows when the next item would end if it started now
+    monkeypatch.setattr(popup_module, 'datetime', Stub(now=lambda: datetime(2026, 12, 20)))
+    monkeypatch.setattr(popup_module, 'localize_time', lambda time: time.strftime('%H:%M'))
+    inserted = {'title': 'Inserted episode', 'episodeid': -1, 'playcount': 0, 'runtime': runtime}
+    _, _, clock, popup = run_credits(source='playlist', playlist_edit=inserted, runtime=1800, delay=0)
+    assert clock.error is None
+    assert popup.item is inserted
+    assert popup.properties['endtime'] == endtime

@@ -17,7 +17,7 @@ class Stub:
 @pytest.fixture
 def run_popup(monkeypatch):
     def run(action='stop', stop_after_close=True, play_mode=0, source='addon', playback_change=None, active=True, queued=False, popup_kind='next',
-            pause_until_next=False, paused=False, addon=True):
+            pause_until_next=False, paused=False, addon=True, next_episode=None):
         events = []
         playing_file = ['current.mkv' if active else None]
         popups = []
@@ -74,7 +74,7 @@ def run_popup(monkeypatch):
                 self.state = state
                 self.player = player
                 self.api = api
-                self.play_item = Stub(get_next=lambda: ({'episodeid': 'next', 'playcount': 0}, source))
+                self.play_item = Stub(get_next=lambda: (next_episode or {'episodeid': 'next', 'playcount': 0}, source))
 
             def log(self, *args):
                 pass
@@ -188,3 +188,13 @@ def test_back_dismisses_popup_without_stopping_video(run_popup, popup_kind, stop
 def test_still_watching_stop_button_still_stops(run_popup):
     events, _, _ = run_popup(popup_kind='still')
     assert [event for event in events if event[0] == 'stop'] == [('stop', 'current.mkv')]
+
+
+@pytest.mark.parametrize('from_playlist,shown', [(True, True), (False, False)])
+def test_playing_episode_id_is_only_compared_within_one_source(run_popup, from_playlist, shown):
+    # A playlist item has Kodi's ID, which matches an add-on's ID for the playing episode only by chance
+    next_episode = {'episodeid': 'current', 'playcount': 0}
+    if from_playlist:
+        next_episode['from_playlist'] = True
+    _, _, popups = run_popup(source='playlist', next_episode=next_episode)
+    assert bool(popups) is shown
