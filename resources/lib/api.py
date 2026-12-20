@@ -100,6 +100,8 @@ def playlist_item_as_episode(item):
         item['season'] = ''
     if get_int(item, 'episode') == -1:
         item['episode'] = ''
+    # Its ID is Kodi's, which can't be compared with an add-on's ID for the playing episode
+    item['from_playlist'] = True
     return item
 
 

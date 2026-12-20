@@ -74,6 +74,7 @@ def test_issue_409_inserted_item_is_shown_instead_of_the_add_ons_episode(kodi):
     episode, source = play_item(addon_data()).get_next()
     assert source == 'playlist'
     assert episode['title'] == '3.mkv' and episode['file'] == '/videos/3.mkv'
+    assert episode['from_playlist'] is True
 
 
 def test_unchanged_playlist_keeps_the_add_ons_details(kodi):

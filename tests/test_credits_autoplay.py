@@ -4,6 +4,7 @@
 import pytest
 import api
 import playbackmanager
+import popup as popup_module
 import upnext
 import watchtimer
 from datetime import datetime, timedelta
@@ -366,3 +367,15 @@ def test_popup_only_follows_the_playlist_when_the_playlist_plays_next(run_credit
     _, _, clock, popup = run_credits(source=source, playlist_edit={'title': 'Inserted episode'})
     assert clock.playlist_checks == []
     assert popup.item['episodeid'] == 'next'
+
+
+@pytest.mark.parametrize('runtime,endtime', [(None, ''), (1500, '00:25')])
+def test_playlist_edit_shows_the_new_items_end_time(run_credits, monkeypatch, runtime, endtime):
+    # Without a credits countdown the popup shows when the next item would end if it started now
+    monkeypatch.setattr(popup_module, 'datetime', Stub(now=lambda: datetime(2026, 12, 20)))
+    monkeypatch.setattr(popup_module, 'localize_time', lambda time: time.strftime('%H:%M'))
+    inserted = {'title': 'Inserted episode', 'episodeid': -1, 'playcount': 0, 'runtime': runtime}
+    _, _, clock, popup = run_credits(source='playlist', playlist_edit=inserted, runtime=1800, delay=0)
+    assert clock.error is None
+    assert popup.item is inserted
+    assert popup.properties['endtime'] == endtime

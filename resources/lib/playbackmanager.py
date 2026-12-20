@@ -123,7 +123,8 @@ class PlaybackManager:
         episode_id = episode.get('episodeid')
         no_play_count = episode.get('playcount') is None or episode.get('playcount') == 0
         include_play_count = True if self.state.include_watched else no_play_count
-        if not include_play_count or self.state.current_episode_id == episode_id:
+        # A playlist item's ID is Kodi's, not from the same source as the playing episode's ID
+        if not include_play_count or (not episode.get('from_playlist') and self.state.current_episode_id == episode_id):
             # play_next = False
             # keep_playing = True
             # return play_next, keep_playing
@@ -322,6 +323,7 @@ class PlaybackManager:
         for page in (next_up_page, still_watching_page):
             page.set_item(updated)
             page.set_info()
+            page.set_end_time(updated.get('runtime'))
         return updated
 
     @staticmethod
