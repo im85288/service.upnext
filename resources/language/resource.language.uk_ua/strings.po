@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: service.upnext\n"
 "Report-Msgid-Bugs-To: https://github.com/im85288/service.upnext\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-23\n"
+"PO-Revision-Date: 2018-02-26 13:31+0000\n"
 "Last-Translator: oleg333\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -24,7 +24,7 @@ msgstr "Дивитись"
 
 msgctxt "#30008"
 msgid "Up Next"
-msgstr "Up Next"
+msgstr "Далі"
 
 msgctxt "#30009"
 msgid "Ends at: $INFO[Window.Property(endtime)]"
@@ -52,7 +52,7 @@ msgstr "Закрити"
 
 msgctxt "#30035"
 msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] seconds"
-msgstr "Продожити перегляд через [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] секунд"
+msgstr "Продовжити перегляд через [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] секунд"
 
 msgctxt "#30036"
 msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] seconds"
@@ -162,7 +162,7 @@ msgstr "\"ОК/Вибір\" для керування відтворенням"
 
 msgctxt "#30508"
 msgid "Seek with the arrow keys"
-msgstr "Пошук за допомогою стрілок"
+msgstr "Перемотка за допомогою стрілок"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -242,15 +242,15 @@ msgstr "Через стільки хвилин"
 
 msgctxt "#30637"
 msgid "After bedtime"
-msgstr "Після сну"
+msgstr "Після часу відходу до сну"
 
 msgctxt "#30639"
 msgid "Bedtime hour"
-msgstr "Години сну"
+msgstr "Година відходу"
 
 msgctxt "#30641"
 msgid "Bedtime minute"
-msgstr "Хвилини сну"
+msgstr "Хвилини відходу"
 
 msgctxt "#30643"
 msgid "Mark watched when moving on early"
@@ -342,11 +342,11 @@ msgstr "Поки виринаюче вікно відкрито, \"OK/Вибір
 
 msgctxt "#30903"
 msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
-msgstr "Поки виринаюче вікно відкрито, кнопки стрілок для пошуку в серії. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між пошуком і кнопками вікна."
+msgstr "Поки виринаюче вікно відкрито, кнопки служать стрілок для перемотки. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між перемоткою і кнопками вікна."
 
 msgctxt "#30904"
 msgid "What happens when the countdown runs out and no button was pressed."
-msgstr "Що станеться коли відлік закінчився і щодної кнопки не натиснуто."
+msgstr "Що станеться коли відлік закінчився і жодної кнопки не натиснуто."
 
 msgctxt "#30905"
 msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
@@ -414,7 +414,7 @@ msgstr "Вимкнути Up Next без відключення доповнен�
 
 msgctxt "#30921"
 msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
-msgstr "Скільки подій Up Next запишить в журнал подій Kodi. Допоможе під час звіту про проблему."
+msgstr "Скільки подій Up Next запише в журнал подій Kodi. Допоможе під час звіту про проблему."
 
 msgctxt "#30922"
 msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
@@ -423,4 +423,3 @@ msgstr "Перескочити на 15 секунд до закінчення к
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
 msgstr "Показати це вікно з серією із Вашої медіатеки, щоб побачити як воно виглядає."
-
