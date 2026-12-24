@@ -60,7 +60,7 @@ msgstr "Продовження через [COLOR FFFF4081]$INFO[Window.Property(
 
 msgctxt "#30037"
 msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] seconds"
-msgstr "Наступна серія через [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] seconds"
+msgstr "Наступна серія через [COLOR FFFF4081]$INFO[Window.Property(remaining)][/COLOR] секунд"
 
 msgctxt "#30038"
 msgid "Simple"
