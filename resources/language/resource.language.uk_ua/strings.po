@@ -342,7 +342,7 @@ msgstr "Поки виринаюче вікно відкрито, \"OK/Вибір
 
 msgctxt "#30903"
 msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
-msgstr "Поки виринаюче вікно відкрито, кнопки служать стрілок для перемотки. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між перемоткою і кнопками вікна."
+msgstr "Поки виринаюче вікно відкрито, кнопки стрілок служать для перемотки. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між перемоткою і кнопками вікна."
 
 msgctxt "#30904"
 msgid "What happens when the countdown runs out and no button was pressed."
