@@ -246,11 +246,11 @@ msgstr "Після часу відходу до сну"
 
 msgctxt "#30639"
 msgid "Bedtime hour"
-msgstr "Година відходу"
+msgstr "Година відходу до сну"
 
 msgctxt "#30641"
 msgid "Bedtime minute"
-msgstr "Хвилини відходу"
+msgstr "Хвилини відходу до сну"
 
 msgctxt "#30643"
 msgid "Mark watched when moving on early"
@@ -342,7 +342,7 @@ msgstr "Поки виринаюче вікно відкрито, \"OK/Вибір
 
 msgctxt "#30903"
 msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
-msgstr "Поки виринаюче вікно відкрито, кнопки стрілок служать для перемотки. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між перемоткою і кнопками вікна."
+msgstr "Поки виринаюче вікно відкрито, кнопки стрілок служать для прокручування. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між прокручуванням і кнопками вікна."
 
 msgctxt "#30904"
 msgid "What happens when the countdown runs out and no button was pressed."
@@ -370,7 +370,7 @@ msgstr "Призупиняти поточне відео поки доповне
 
 msgctxt "#30910"
 msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
-msgstr "Запитати через скільки серій перегляду підряд без натиснутої жодної кнопки. \"Дивитесь\" та \"Продовжити перегляд\" починають відлік спочатку. \"0\" ніколи не запитувати."
+msgstr "Запитати через скільки серій перегляду підряд без натиснутої жодної кнопки. \"Дивитись\" та \"Продовжити перегляд\" починають відлік спочатку. \"0\" ніколи не запитувати."
 
 msgctxt "#30911"
 msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
@@ -378,7 +378,7 @@ msgstr "Запитати через скільки хвилин перегляд
 
 msgctxt "#30912"
 msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
-msgstr "Запит один раз у ночі, якщо зміна серій між часом сну і 6:00 ранку."
+msgstr "Запит один раз у ночі, якщо зміна серій між часом відходу до сну і 6:00 ранку."
 
 msgctxt "#30913"
 msgid "The time from which Up Next asks if you are still watching."
@@ -394,8 +394,8 @@ msgstr "За скільки секунд до закінчення серії в
 
 msgctxt "#30916"
 msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
-msgstr "Коли доповнення рахує початок титрів, перехід до наступної серії через стільки секунд. Із швидким переходом можна пропустити цікаві сцени на фоні титрів. Якщо встановлено \"0\" - чекаємо кінця титрів."
-
+msgstr "Коли доповнення рахує час початку титрів, перехід до наступної серії через стільки секунд. Використовуйте лише тоді, коли ці мітки часу збігаються з відео: з раннім переходом можна пропустити сцени після титрів. Якщо встановлено \"0\" - чекаємо завершення серії."
+ 
 msgctxt "#30917"
 msgid "Show a Skip button during intros and recaps that the add-on marks."
 msgstr "Показати кнопку Пропустити під час вступу та переказу які виявлені доповненням."
@@ -414,7 +414,7 @@ msgstr "Вимкнути Up Next без відключення доповнен�
 
 msgctxt "#30921"
 msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
-msgstr "Скільки подій Up Next запише в журнал подій Kodi. Допоможе під час звіту про проблему."
+msgstr "Скільки подій Up Next записує в журнал подій Kodi. Режим налагодження допомагає під час повідомлення про проблему."
 
 msgctxt "#30922"
 msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
