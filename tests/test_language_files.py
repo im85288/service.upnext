@@ -13,7 +13,7 @@ LANGUAGES = Path(__file__).resolve().parent.parent / 'resources' / 'language'
 # Add a new translation's id here after checking Kodi has that language add-on.
 KODI_LANGUAGES = {
     'cs_cz', 'de_de', 'el_gr', 'en_gb', 'es_es', 'fi_fi', 'fr_fr', 'hi_in', 'hr_hr', 'hu_hu', 'it_it',
-    'ja_jp', 'ko_kr', 'nl_nl', 'pl_pl', 'pt_br', 'ro_ro', 'ru_ru', 'sk_sk', 'sv_se', 'zh_cn', 'zh_tw',
+    'ja_jp', 'ko_kr', 'nl_nl', 'pl_pl', 'pt_br', 'ro_ro', 'ru_ru', 'sk_sk', 'sv_se', 'uk_ua', 'zh_cn', 'zh_tw',
 }
 # Kodi label tags and info labels; a missing closing tag runs its formatting into the rest of the label
 MARKUP = re.compile(r'\$INFO\[[^\]]*\]|\$ADDON\[[^\]]*\]|\[/?(?:B|I|UPPERCASE|LOWERCASE|CAPITALIZE)\]|\[/?COLOR[^\]]*\]')
