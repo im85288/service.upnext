@@ -2,8 +2,8 @@
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
 from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC
-from utils import (binge_mode, episode_summary, event, get_int, get_setting_bool, get_setting_int, jsonrpc, log as ulog,
-                   wait_for_abort)
+from utils import (binge_mode, episode_summary, event, get_int, get_setting_bool, get_setting_int, jsonrpc, localize,
+                   log as ulog, wait_for_abort)
 
 
 # Binge mode moves on this many seconds into the end credits when the setting is 0
@@ -113,8 +113,9 @@ def playlist_item(position):
 def playlist_item_as_episode(item):
     """Return a copy of a playlist item with what the popup needs, for items without video details"""
     item = dict(item)
-    if not item.get('title'):
-        item['title'] = item.get('label', '')
+    title = item.get('title') or item.get('label') or ''
+    # Kodi labels a URL that was queued without a list item with the whole URL, which can hold a password
+    item['title'] = localize(30049) if '://' in title else title
     item['episodeid'] = get_int(item, 'id')
     item['tvshowid'] = get_int(item, 'tvshowid')
     # If missing season/episode, change to empty string to avoid episode
@@ -323,7 +324,9 @@ class Api:
             'playerid': playerid,
             'properties': ['episode', 'genre', 'playcount', 'plotoutline', 'season', 'showtitle', 'tvshowid'],
         })
-        self.log('Got details of now playing media %s' % result, 2)
+        # Not its label, which can be the whole URL
+        item = (result.get('result') or {}).get('item') or {}
+        self.log('Got details of now playing media: %s %s' % (item.get('type'), item.get('id')), 2)
         return result
 
     def handle_kodi_lookup_of_episode(self, tvshowid, current_file, include_watched, current_episode_id):

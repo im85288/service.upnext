@@ -30,9 +30,9 @@ jobs:
           version=$(sed -n 's/^<addon id="service.upnext" name="Up Next" version="\([^"]*\)".*/\1/p' addon.xml)
           echo "addon.xml version: $version, tag: $TAG"
           [ "v$version" = "$TAG" ]
-      - name: Close superseded Kodi PRs
-        # The submitter only opens a PR when none is open, so an older one would get this version under its old title
-        run: bash "$RUNNER_TEMP/kodi-submission.sh" close-superseded "$TAG"
+      - name: Rename an open Kodi PR to this version
+        # The submitter only opens a PR when none is open, else it pushes this version into the open one
+        run: bash "$RUNNER_TEMP/kodi-submission.sh" rename-open "$TAG"
         env:
           TAG: ${{ inputs.tag }}
           GH_USERNAME: ${{secrets.GH_USERNAME}}

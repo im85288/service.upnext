@@ -40,6 +40,10 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
+### Unreleased
+- Show "Next Episode" in the popup instead of a playlist item's URL, and keep that URL out of the log, as it can hold a password or an access token (@im85288)
+- Update Ukrainian translation (@33333oleg)
+
 ### v1.6.2 (2026-12-28)
 - Keep file paths, artwork and add-on play data out of the log, as they can hold the password of a network share or an access token (@im85288)
 - Fix Up Next not starting the next episode, and the "Are you still watching?" count starting over, when an episode ends earlier than expected with the popup open (@im85288)
