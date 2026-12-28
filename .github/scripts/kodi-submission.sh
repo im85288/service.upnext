@@ -1,8 +1,9 @@
 #!/bin/bash
 # Keep the Kodi repo-scripts submission tidy around the submitter action:
-#   close-superseded <tag>  close our open service.upnext PRs for older versions, so the submitter
-#                           opens a new PR instead of pushing this version into one with an old title
-#   verify <tag>            check that the submitted branch carries this version and that its PR is open
+#   rename-open <tag>  give our open service.upnext PR for an older version this version's title and news.
+#                      The submitter then pushes into it, so Kodi's review stays in one place
+#   verify <tag>       check that the submitted branch carries this version and that its PR is open
+# Run it from the add-on's folder, as rename-open reads the news from addon.xml.
 # Needs GH_TOKEN and GH_USERNAME (the account the submitter pushes from). DRY_RUN=1 only prints.
 set -euo pipefail
 
@@ -10,8 +11,8 @@ REPO=xbmc/repo-scripts
 TITLE_PREFIX='[service.upnext@matrix]'
 BRANCH='service.upnext@matrix'
 
-action=${1:?usage: $0 close-superseded|verify <tag>}
-tag=${2:?usage: $0 close-superseded|verify <tag>}
+action=${1:?usage: $0 rename-open|verify <tag>}
+tag=${2:?usage: $0 rename-open|verify <tag>}
 version=${tag#v}
 
 open_prs() {
@@ -19,16 +20,34 @@ open_prs() {
         --jq ".[] | select(.title | startswith(\"$TITLE_PREFIX \")) | \"\(.number) \(.title)\""
 }
 
+# Print a PR description from the submitter's template with this version and the news in addon.xml
+updated_body() {
+    BODY=$(gh api "repos/$REPO/pulls/$1" --jq .body) VERSION=$version python3 - <<'EOF'
+import os
+import re
+import xml.etree.ElementTree as ElementTree
+
+news = ElementTree.parse('addon.xml').getroot().findtext('.//news').strip()
+body = os.environ['BODY'].replace('\r\n', '\n')
+body = re.sub(r'(- Version number: ).*', lambda match: match.group(1) + os.environ['VERSION'], body, count=1)
+print(re.sub(r'(### Description of changes:\n).*?(?=### Checklist:)', lambda match: '%s\n%s\n\n' % (match.group(1), news),
+             body, count=1, flags=re.DOTALL))
+EOF
+}
+
 case "$action" in
-    close-superseded)
+    rename-open)
         open_prs | while read -r number title; do
             if [ "$title" = "$TITLE_PREFIX $version" ]; then
                 echo "Keeping #$number, it is already for $version"
                 continue
             fi
-            echo "Closing #$number ($title), superseded by $version"
-            if [ "${DRY_RUN:-}" != 1 ]; then
-                gh pr close "$number" --repo "$REPO" --comment "Superseded by $version"
+            echo "Renaming #$number ($title) to $version"
+            body=$(updated_body "$number")
+            if [ "${DRY_RUN:-}" = 1 ]; then
+                echo "$body"
+            else
+                gh api -X PATCH "repos/$REPO/pulls/$number" -f title="$TITLE_PREFIX $version" -f body="$body" --silent
             fi
         done
         ;;
