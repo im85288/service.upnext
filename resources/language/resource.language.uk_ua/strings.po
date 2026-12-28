@@ -423,3 +423,15 @@ msgstr "Перескочити на 15 секунд до закінчення к
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
 msgstr "Показати це вікно з серією із Вашої медіатеки, щоб побачити як воно виглядає."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Наприкінці фільму з медіатеки пропонувати наступний фільм із кінозбірки. Відтворення буде лише якщо натиснути кнопку «Дивитися зараз» (навіть при \"Запійному перегляді\"), інакше поточний фільм дограє до кінця."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Якщо наприкінці відліку кнопка \"Закрити\" виділена, діяти так, ніби її натиснуто, а не відтворювати наступну серію. Якщо \"Закрити\" налаштована на зупинку, то відтворення зупиниться."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Не пропонувати й не відтворювати першу серію нового сезону (навіть при \"Запійному перегляді\"). Не стосується списків відтворення, Kodi відтворює наступний елемент самостійно."
