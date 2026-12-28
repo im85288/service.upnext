@@ -56,6 +56,11 @@
                     <dependency type="enable" setting="bingeMode">false</dependency>
                 </dependencies>
             </setting>
+            <setting id="closeWhenHighlighted" type="boolean" label="30657" help="30925">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
             <setting id="enablePlaylist" type="boolean" label="30032" help="30905">
                 <level>0</level>
                 <default>false</default>

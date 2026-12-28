@@ -41,6 +41,15 @@ def popup_pages(style):
             StillWatching(still_watching_window, addon_path(), 'default', '1080i'))
 
 
+def close_if_highlighted(page):
+    """When the countdown runs out on the highlighted Close button, act as if it was pressed (if enabled).
+    Watch now isn't treated that way: it has the focus from the start, so that is no choice by the viewer"""
+    if page.is_cancel() or page.is_watch_now() or not get_setting_bool('closeWhenHighlighted') or not page.is_close_highlighted():
+        return False
+    page.set_cancel(True)
+    return True
+
+
 class PlaybackManager:
     _shared_state = {}
     popup_shown = False  # whether the last launch_up_next() actually showed a popup
@@ -385,6 +394,9 @@ class PlaybackManager:
                 showing_next_up_page = showing_still_watching_page = self._close_popup(
                     next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
                 break
+        if showing_next_up_page and not next_up_page.is_auto_advance():
+            # The video is about to end; read the focus before the popup closes
+            close_if_highlighted(next_up_page)
         return showing_next_up_page, showing_still_watching_page
 
     def _follow_playlist(self, episode, next_up_page, still_watching_page):
@@ -469,7 +481,7 @@ class PlaybackManager:
         progress = 100 * remaining / duration if duration > 0 else 0
         page.set_credits_countdown(int(ceil(remaining)))
         page.update_progress_control(remaining=int(ceil(remaining)), runtime=page.item.get('runtime'), progress=progress)
-        if remaining <= 0:
+        if remaining <= 0 and not close_if_highlighted(page):
             # Keep autoplay distinct from Watch Now so Still Watching counts survive.
             page.set_auto_advance()
 

@@ -45,7 +45,7 @@ def test_notification_time_keeps_priority_without_changing_credits_start(monkeyp
 def run_credits(monkeypatch):
     def run(action=None, offset=120, delay=6, mode=0, source='addon', queued=False, still=False, pause=False,
             replace=False, runtime=None, timed=False, late=None, pause_until_next=False, switched_mode=None,
-            playlist_edit=None):
+            playlist_edit=None, focus=None, close_when_highlighted=False, stop_after_close=True):
         events, popups = [], []
         clock = Stub(time=120.0, ticks=0, active=True, file='current.mkv', replaced=None, window={}, error=None,
                      playlist_checks=[])
@@ -83,6 +83,12 @@ def run_credits(monkeypatch):
 
             def close(self):
                 events.append('close')
+
+            def getFocusId(self):  # pylint: disable=invalid-name
+                assert events.count('close') == 0, 'The focus was read after the popup closed'
+                if focus is None:
+                    raise RuntimeError('No control has the focus')
+                return focus
 
             def getControl(self, control):  # pylint: disable=invalid-name
                 return Stub(setPercent=lambda percent: None)
@@ -179,7 +185,8 @@ def run_credits(monkeypatch):
 
         monkeypatch.setattr(api, 'get_setting_int', setting)
         monkeypatch.setattr(playbackmanager, 'get_setting_int', setting)
-        bools = {'bedtimeEnabled': late == 'bedtime', 'pauseUntilNext': pause_until_next, 'nextMovieInSet': False}
+        bools = {'bedtimeEnabled': late == 'bedtime', 'pauseUntilNext': pause_until_next, 'nextMovieInSet': False,
+                 'closeWhenHighlighted': close_when_highlighted, 'stopAfterClose': stop_after_close}
         monkeypatch.setattr(playbackmanager, 'get_setting_bool', lambda key: bools.get(key, True))
         monkeypatch.setattr(playbackmanager, 'monotonic', lambda: clock.time)
         monkeypatch.setattr(playbackmanager, 'getCondVisibility', lambda condition: False)
@@ -379,3 +386,51 @@ def test_playlist_edit_shows_the_new_items_end_time(run_credits, monkeypatch, ru
     assert clock.error is None
     assert popup.item is inserted
     assert popup.properties['endtime'] == endtime
+
+
+@pytest.mark.parametrize('delay,ends_at', [(6, 126), (0, 199)])   # the credits deadline, the end of the video
+@pytest.mark.parametrize('queued', [False, True])
+@pytest.mark.parametrize('stop_after_close', [False, True])
+def test_highlighted_close_counts_as_pressed(run_credits, delay, ends_at, queued, stop_after_close):
+    events, state, clock, popup = run_credits(focus=3013, close_when_highlighted=True, delay=delay, queued=queued,
+                                              stop_after_close=stop_after_close)
+    assert ends_at <= clock.time <= ends_at + .5
+    assert popup.is_cancel() and not popup.is_auto_advance()
+    assert not any(event in events for event in ('addon-next', 'playlist-next', 'watched'))
+    # A queued episode has to go, or Kodi plays it by itself
+    assert events.count('dequeue') == int(queued)
+    assert events.count('stop') == int(stop_after_close)
+    assert state.playing_next is False
+
+
+@pytest.mark.parametrize('options', [
+    {'focus': 3013, 'close_when_highlighted': False},
+    {'focus': 3012}, {'focus': 9000}, {'focus': None},   # Watch now, a neutral control, nothing
+])
+@pytest.mark.parametrize('delay', [6, 0])
+def test_other_highlights_play_the_next_episode(run_credits, options, delay):
+    events, _, _, _ = run_credits(delay=delay, **dict({'close_when_highlighted': True}, **options))
+    assert events.count('addon-next') == 1 and 'stop' not in events
+
+
+def test_highlighted_watch_now_is_no_choice_when_set_to_stop(run_credits):
+    events, _, _, _ = run_credits(focus=3012, close_when_highlighted=True, mode=1)
+    assert 'addon-next' not in events and events.count('stop') == 1
+
+
+def test_highlighted_close_keeps_the_video_when_set_to_stop(run_credits):
+    # Pressing Close lets the video finish (unless Close stops), also when no answer would stop it
+    events, _, _, _ = run_credits(focus=3013, close_when_highlighted=True, mode=1, stop_after_close=False)
+    assert 'addon-next' not in events and 'stop' not in events
+
+
+@pytest.mark.parametrize('action,expected', [('watch', 1), ('back', 0)])
+def test_an_answer_wins_over_the_highlight(run_credits, action, expected):
+    events, _, _, popup = run_credits(action=action, focus=3013, close_when_highlighted=True)
+    assert events.count('addon-next') == expected and 'stop' not in events
+    assert popup.is_dismissed() is (action == 'back')
+
+
+def test_still_watching_ignores_the_highlight(run_credits):
+    results = [run_credits(still=True, focus=3013, close_when_highlighted=enabled)[0] for enabled in (False, True)]
+    assert results[0] == results[1] and 'addon-next' not in results[0]
