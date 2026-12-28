@@ -40,7 +40,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.6.1 (2026-12-28)
 - Fix the Ukrainian help text of the Skip button setting showing in English (@im85288)
 
 ### v1.6.0 (2026-12-28)
