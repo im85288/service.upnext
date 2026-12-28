@@ -61,6 +61,11 @@
                 <default>false</default>
                 <control type="toggle"/>
             </setting>
+            <setting id="stopAtSeasonEnd" type="boolean" label="30659" help="30926">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
             <setting id="enablePlaylist" type="boolean" label="30032" help="30905">
                 <level>0</level>
                 <default>false</default>

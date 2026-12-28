@@ -88,6 +88,9 @@ class PlaybackManager:
     def launch_up_next(self):
         """Show the popup and act on it. Returns True if other playback replaced the episode while the popup was open"""
         self.popup_shown = False
+        # Still set when Up Next started this video by itself. Without a next one, the player has to
+        # clear this video's state and add-on data when it ends
+        self.state.playing_next = False
         movieid = self._playing_movie_id()
         if movieid:
             movie = next_movie_in_set(movieid, self.state.include_watched)
