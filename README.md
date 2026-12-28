@@ -40,7 +40,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.6.3 (2026-12-28)
 - Show "Next Episode" in the popup instead of a playlist item's URL, and keep that URL out of the log, as it can hold a password or an access token (@im85288)
 - Update Ukrainian translation (@33333oleg)
 

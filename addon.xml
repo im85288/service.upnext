@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.upnext" name="Up Next" version="1.6.2" provider-name="im85288">
+<addon id="service.upnext" name="Up Next" version="1.6.3" provider-name="im85288">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -48,6 +48,10 @@ Muchos complementos existentes ya se integran con este servicio listo para usar.
         <platform>all</platform>
         <license>GPL-2.0-only</license>
         <news>
+v1.6.3 (2026-12-28)
+- Show "Next Episode" instead of a playlist item's URL, and keep that URL out of the log, as it can hold a password
+- Update Ukrainian translation
+
 v1.6.2 (2026-12-28)
 - Keep file paths and add-on play data out of the log, as they can hold passwords
 - Fix the next episode not starting, and the "Are you still watching?" count starting over, when an episode ends early with the popup open
