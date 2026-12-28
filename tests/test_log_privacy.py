@@ -65,6 +65,31 @@ def test_playlist_item(monkeypatch, logged):
     assert_private(logged, 'Next item in playlist', 'Second')
 
 
+@pytest.mark.parametrize('addon_episode', [None, {'title': 'Other', 'season': 3, 'episode': 4}])
+def test_url_as_label(monkeypatch, logged, addon_episode):
+    """Kodi uses the whole URL as the label of an item queued without a list item"""
+    monkeypatch.setattr(api, 'localize', lambda number: 'Next Episode' if number == 30049 else '')
+    item = object.__new__(PlayItem)
+    item.__dict__ = {'api': make_api(monkeypatch, {})}
+    episode = item._episode_for_playlist_item(  # pylint: disable=protected-access
+        {'id': -1, 'type': 'unknown', 'title': '', 'label': FILE, 'file': FILE, 'season': 1, 'episode': 2}, addon_episode)
+    assert episode['title'] == 'Next Episode'  # the popup shows it
+    assert_private(logged, 'Next item in playlist', 'Next Episode', *(['Other'] if addon_episode else []))
+
+
+@pytest.mark.parametrize('label', ['Example.Show.S01E02.mkv', 'Part 1: The Start', ''])
+def test_other_labels_stay(label):
+    assert api.playlist_item_as_episode({'title': '', 'label': label})['title'] == label
+
+
+def test_now_playing(monkeypatch, logged):
+    instance = make_api(monkeypatch, {})
+    playing = {'result': {'item': {'id': 12, 'type': 'episode', 'label': FILE}}}
+    monkeypatch.setattr(api, 'jsonrpc', lambda method, **kwargs: {'result': [{'playerid': 1}]} if 'Active' in method else playing)
+    assert instance.get_now_playing() is playing
+    assert_private(logged, 'episode 12')
+
+
 def test_next_episode(monkeypatch, logged):
     def no_playback():
         raise RuntimeError('Kodi is not playing any media file')

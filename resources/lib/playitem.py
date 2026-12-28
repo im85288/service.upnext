@@ -142,10 +142,10 @@ class PlayItem:
         play_url = (self.api.has_addon_data() or {}).get('play_url')
         if addon_episode and same_episode(item, addon_episode, play_url) is not False:
             return addon_episode
+        episode = playlist_item_as_episode(item)
         if addon_episode:
             self.log('The playlist plays %r next, not the add-on\'s next episode %r: showing the playlist item'
-                     % (item.get('title') or item.get('label'), addon_episode.get('title')), 2)
-        episode = playlist_item_as_episode(item)
+                     % (episode.get('title'), addon_episode.get('title')), 2)
         self.log('Next item in playlist: %s' % episode_summary(episode), 2)
         return episode
 
