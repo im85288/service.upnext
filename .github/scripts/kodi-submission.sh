@@ -20,9 +20,9 @@ open_prs() {
         --jq ".[] | select(.title | startswith(\"$TITLE_PREFIX \")) | \"\(.number) \(.title)\""
 }
 
-# Print a PR description from the submitter's template with this version and the news in addon.xml
+# Print the given PR description, from the submitter's template, with this version and the news in addon.xml
 updated_body() {
-    BODY=$(gh api "repos/$REPO/pulls/$1" --jq .body) VERSION=$version python3 - <<'EOF'
+    BODY=$1 VERSION=$version python3 - <<'EOF'
 import os
 import re
 import xml.etree.ElementTree as ElementTree
@@ -43,7 +43,9 @@ case "$action" in
                 continue
             fi
             echo "Renaming #$number ($title) to $version"
-            body=$(updated_body "$number")
+            # Two steps, so that a failed read stops here instead of emptying the description
+            body=$(gh api "repos/$REPO/pulls/$number" --jq .body)
+            body=$(updated_body "$body")
             if [ "${DRY_RUN:-}" = 1 ]; then
                 echo "$body"
             else
