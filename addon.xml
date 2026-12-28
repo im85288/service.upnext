@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.upnext" name="Up Next" version="1.6.1" provider-name="im85288">
+<addon id="service.upnext" name="Up Next" version="1.6.2" provider-name="im85288">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -48,6 +48,10 @@ Muchos complementos existentes ya se integran con este servicio listo para usar.
         <platform>all</platform>
         <license>GPL-2.0-only</license>
         <news>
+v1.6.2 (2026-12-28)
+- Keep file paths and add-on play data out of the log, as they can hold passwords
+- Fix the next episode not starting, and the "Are you still watching?" count starting over, when an episode ends early with the popup open
+
 v1.6.1 (2026-12-28)
 - Fix a Ukrainian help text showing in English
 
@@ -69,18 +73,6 @@ v1.4.1 (2026-11-24)
 - Shorter setting labels, with an explanation of each setting in the help area
 - Close the popup straight away when Kodi shuts down
 - Update French and Simplified Chinese translations
-
-v1.4.0 (2026-11-15)
-- New default popups: the show's logo, the next episode's details and still
-- Binge mode: skip intros and recaps and move on during the credits
-- Fix an error on every stop with Kodi 22
-- Fix the next episode not playing when an add-on opened the current one directly
-- Load the Hindi translation and fix Romanian and Traditional Chinese labels
-- Update French translation
-
-v1.3.7 (2026-11-10)
-- Fix the service failing to start on Xbox
-- Update Simplified Chinese translation
         </news>
         <assets>
             <icon>resources/media/icon.png</icon>
