@@ -40,7 +40,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.6.2 (2026-12-28)
 - Keep file paths, artwork and add-on play data out of the log, as they can hold the password of a network share or an access token (@im85288)
 - Fix Up Next not starting the next episode, and the "Are you still watching?" count starting over, when an episode ends earlier than expected with the popup open (@im85288)
 
