@@ -179,7 +179,7 @@ def run_credits(monkeypatch):
 
         monkeypatch.setattr(api, 'get_setting_int', setting)
         monkeypatch.setattr(playbackmanager, 'get_setting_int', setting)
-        bools = {'bedtimeEnabled': late == 'bedtime', 'pauseUntilNext': pause_until_next}
+        bools = {'bedtimeEnabled': late == 'bedtime', 'pauseUntilNext': pause_until_next, 'nextMovieInSet': False}
         monkeypatch.setattr(playbackmanager, 'get_setting_bool', lambda key: bools.get(key, True))
         monkeypatch.setattr(playbackmanager, 'monotonic', lambda: clock.time)
         monkeypatch.setattr(playbackmanager, 'getCondVisibility', lambda condition: False)

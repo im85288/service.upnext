@@ -21,6 +21,7 @@ The add-on has various settings to fine-tune the experience, however the default
   * A credits delay can advance early when the provider supplies a credits offset (disabled by default). Back cancels the countdown and keeps the current episode playing; Pause freezes it with the video.
   * The default action can be configured, i.e. should it advance to the next episode (default) when the user does not respond, or stop
   * With "Enable on playlists", videos outside the library (e.g. files started with "Play from here") get the popup for the next playlist item
+  * "Offer the next movie in a set" (off by default) shows the popup near the end of a library movie that belongs to a Kodi movie set, with the set's next movie in release order. Nothing starts by itself, whatever the play-next, Binge mode and credits settings say: the next movie only plays with Watch now, and with Close or Back the current one plays on to its end (unless Close is set to stop)
   * Library episodes left early with Watch Now or the credits delay are marked as watched (enabled by default)
   * The number of episodes to play automatically before asking the user if they are still there (defaults to 3 episodes)
   * Binge mode (off by default) turns on what a binge needs in one switch: intros and recaps are skipped, the next episode plays when nothing is selected, and playback moves on 10 seconds into the end credits (or after your own credits delay, if set). It overrides those settings while on and leaves them unchanged, so turning it off restores them. The "Are you still watching?" check still applies. Skipping and the credits timing need an add-on that marks those ranges (`skip_segments` and `notification_offset`); for other videos binge mode only plays the next episode at the end
@@ -31,9 +32,14 @@ Credits autoplay uses the provider's absolute `notification_offset`; it does not
 
 When the video plays from a Kodi playlist with a next item, Up Next plays that item, so the popup shows an add-on's `next_episode` only when it is that item: the same file as `play_url`, else the same season and episode (and show), else the same title. Otherwise, for example when the user changed the playlist after the add-on sent its data, the popup shows the playlist's next item, and an open popup follows changes to it.
 
+For a movie, an add-on can send `current_movie` with the Kodi library's `movieid`, and `notification_offset` when it knows where the credits start, instead of the episode fields. Up Next finds the set's next movie itself and plays it from the library.
+
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### Unreleased
+- Offer the next movie in a Kodi movie set near the end of a library movie, with a new setting (off by default). It only plays when chosen (@im85288)
 
 ### v1.5.1 (2026-12-20)
 - Show the playlist's next item in the popup when it isn't the add-on's next episode, for example after the playlist changed since the add-on sent its data, and update an open popup when the playlist's next item changes. Reported by @Serph91P in #409 (@im85288)

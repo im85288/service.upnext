@@ -16,7 +16,7 @@ KODI_LANGUAGES = {
     'ja_jp', 'ko_kr', 'nl_nl', 'pl_pl', 'pt_br', 'ro_ro', 'ru_ru', 'sk_sk', 'sv_se', 'uk_ua', 'zh_cn', 'zh_tw',
 }
 # Kodi label tags and info labels; a missing closing tag runs its formatting into the rest of the label
-MARKUP = re.compile(r'\$INFO\[[^\]]*\]|\$ADDON\[[^\]]*\]|\[/?(?:B|I|UPPERCASE|LOWERCASE|CAPITALIZE)\]|\[/?COLOR[^\]]*\]')
+MARKUP = re.compile(r'\$INFO\[[^\]]*\]|\$ADDON\[[^\]]*\]|\[/?(?:B|I|UPPERCASE|LOWERCASE|CAPITALIZE)\]|\[/?COLOR[^\]]*\]|\{\d\}')
 FOLDERS = sorted(path for path in LANGUAGES.iterdir() if path.is_dir())
 
 

@@ -66,6 +66,11 @@
                 <default>false</default>
                 <control type="toggle"/>
             </setting>
+            <setting id="nextMovieInSet" type="boolean" label="30655" help="30924">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
             <setting id="markWatchedEarly" type="boolean" label="30643" help="30907">
                 <level>0</level>
                 <default>true</default>
