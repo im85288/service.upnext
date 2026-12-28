@@ -22,6 +22,8 @@ def test_failed_popup_does_not_stop_the_service(monkeypatch):
     assert calls == ['popup']
     assert events == ['clear service.upnext.dialog', 'disabled']
     assert any('Up Next failed' in message for message in attempts['messages'])
+    # Up Next started this episode by itself, but nothing follows it now: its end must clear the state and add-on data
+    assert attempts['playing_next'] is False
     # This is logged at every log level, and the file's path can hold the password of a network share
     assert not any('episode.mkv' in message for message in attempts['messages'])
 

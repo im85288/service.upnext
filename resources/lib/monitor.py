@@ -147,6 +147,8 @@ class UpNextMonitor(Monitor):
                 # One bad episode or add-on payload must not stop the service for the rest of the session
                 self.log('Up Next failed for the playing video:\n%s' % format_exc(), 0)
                 clear_property('service.upnext.dialog')
+                # Nothing plays next now, so this video's end has to clear its state and add-on data
+                self.player.state.playing_next = False
                 replaced = False
             # Only an attempt that showed nothing because the add-on data hadn't arrived yet gets retried
             self._handled_without_data = None if had_addon_data or self.playback_manager.popup_shown else current_file

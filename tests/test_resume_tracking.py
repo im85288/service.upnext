@@ -29,7 +29,7 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
     class Player:
         tracking = True
         last_file = 'episode.mkv' if processed else None
-        state = Stub(played_in_a_row=1, current_tv_show_id=None)
+        state = Stub(played_in_a_row=1, current_tv_show_id=None, playing_next=True)
 
         def is_tracking(self):
             return self.tracking
@@ -87,6 +87,7 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
     monkeypatch.setattr(monitor, 'get_setting_bool', lambda name: False)
     instance = Monitor()
     instance.run()
+    attempts['playing_next'] = instance.player.state.playing_next
     return events, attempts
 
 
