@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: service.upnext\n"
 "Report-Msgid-Bugs-To: https://github.com/im85288/service.upnext\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-28 13:31+0000\n"
+"PO-Revision-Date: 2018-02-28 13:31+0000\n"
 "Last-Translator: oleg333\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -362,7 +362,7 @@ msgstr "Поки виринаюче вікно відкрито, \"OK/Вибір
 
 msgctxt "#30903"
 msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
-msgstr "Поки виринаюче вікно відкрито, кнопки стрілок служать для перемотки. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між перемоткою і кнопками вікна."
+msgstr "Поки виринаюче вікно відкрито, кнопки стрілок служать для прокручування. Дія контекстного меню (довге натискання \"ОК\" на деяких пультах) перемикає між прокручуванням і кнопками вікна."
 
 msgctxt "#30904"
 msgid "What happens when the countdown runs out and no button was pressed."
@@ -398,7 +398,7 @@ msgstr "Запитати через скільки хвилин перегляд
 
 msgctxt "#30912"
 msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
-msgstr "Запит один раз у ночі, якщо зміна серій між часом сну і 6:00 ранку."
+msgstr "Запит один раз у ночі, якщо зміна серій між часом відходу до сну і 6:00 ранку."
 
 msgctxt "#30913"
 msgid "The time from which Up Next asks if you are still watching."
