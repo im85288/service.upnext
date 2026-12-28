@@ -39,7 +39,6 @@ jobs:
     - name: Run pytest
       if: contains(env.TESTS_ENABLED, matrix.python-version)
       run: pytest --log-cli-level=INFO
-      continue-on-error: true
     - name: Upload code coverage to CodeCov
       if: contains(env.TESTS_ENABLED, matrix.python-version)
       uses: codecov/codecov-action@v3
