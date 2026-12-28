@@ -32,6 +32,14 @@ def test_folder_is_a_kodi_language(folder):
 
 
 @pytest.mark.parametrize('folder', FOLDERS, ids=lambda folder: folder.name)
+def test_strings_are_separated_by_an_empty_line(folder):
+    # Kodi ends a string at an empty line, so it skips one that follows a line with only a space. polib doesn't mind.
+    blocks = (folder / 'strings.po').read_text(encoding='utf-8').split('\n\n')
+    joined = [ids for ids in (re.findall(r'^msgctxt "#(\d+)"', block, re.MULTILINE) for block in blocks) if len(ids) > 1]
+    assert not joined
+
+
+@pytest.mark.parametrize('folder', FOLDERS, ids=lambda folder: folder.name)
 def test_translations_keep_the_label_markup(folder):
     english = strings(LANGUAGES / 'resource.language.en_gb')
     different = [msgctxt for msgctxt, (_, msgstr) in strings(folder).items()
