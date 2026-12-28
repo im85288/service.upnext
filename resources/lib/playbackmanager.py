@@ -13,8 +13,8 @@ from playitem import PlayItem
 from state import State
 from stillwatching import StillWatching
 from upnext import UpNext
-from utils import (addon_path, calculate_progress_steps, clear_property, event, get_int, get_setting_bool, get_setting_int,
-                   log as ulog, set_property, wait_for_abort)
+from utils import (addon_path, calculate_progress_steps, clear_property, episode_summary, event, get_int, get_setting_bool,
+                   get_setting_int, log as ulog, set_property, wait_for_abort)
 
 # How long to let Kodi save the previous episode's own watched state before checking it (seconds)
 WATCHED_CHECK_DELAY = 10
@@ -88,11 +88,9 @@ class PlaybackManager:
     def launch_up_next(self):
         """Show the popup and act on it. Returns True if other playback replaced the episode while the popup was open"""
         self.popup_shown = False
-        # Still set when Up Next started this video by itself. Without a next one, the player has to
-        # clear this video's state and add-on data when it ends
-        self.state.playing_next = False
         movieid = self._playing_movie_id()
         if movieid:
+            self._nothing_plays_next()  # not by itself, even when a movie is offered
             movie = next_movie_in_set(movieid, self.state.include_watched)
             if movie:
                 return self.launch_next_movie(movie)
@@ -103,12 +101,14 @@ class PlaybackManager:
         self.log('Playlist setting: %s' % enable_playlist)
         if source == 'playlist' and not enable_playlist:
             self.log('Playlist integration disabled', 2)
+            self._nothing_plays_next()
             return False
         if not episode:
             # No episode get out of here
             self.log('Error: no episode could be found to play next...exiting', 1)
+            self._nothing_plays_next()
             return False
-        self.log('episode details %s' % episode, 2)
+        self.log('episode details %s' % episode_summary(episode), 2)
         try:
             playing_file = self.player.getPlayingFile()
         except RuntimeError:
@@ -135,6 +135,12 @@ class PlaybackManager:
 
         self.api.reset_addon_data()
         return False
+
+    def _nothing_plays_next(self):
+        """Let the player clear this video's state and add-on data when it ends. playing_next is still set when
+        Up Next started this video by itself, and stays set while a popup offers another episode: if the video
+        ends earlier than Kodi expected, that episode still plays and counts as one more in a row"""
+        self.state.playing_next = False
 
     def _playing_movie_id(self):
         """Return the playing library movie's ID when the next one in its set may be offered, else None"""

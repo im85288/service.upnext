@@ -5,7 +5,7 @@ from xbmc import PlayList
 from api import Api, is_later_season, playlist_item, playlist_item_as_episode
 from player import UpNextPlayer
 from state import State
-from utils import get_int, get_setting_bool, log as ulog
+from utils import episode_summary, get_int, get_setting_bool, log as ulog
 
 
 def _number(item, key):
@@ -146,7 +146,7 @@ class PlayItem:
             self.log('The playlist plays %r next, not the add-on\'s next episode %r: showing the playlist item'
                      % (item.get('title') or item.get('label'), addon_episode.get('title')), 2)
         episode = playlist_item_as_episode(item)
-        self.log('Next item in playlist: %s' % episode, 2)
+        self.log('Next item in playlist: %s' % episode_summary(episode), 2)
         return episode
 
     def handle_now_playing_result(self, result):

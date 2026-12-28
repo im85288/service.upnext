@@ -2,7 +2,8 @@
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
 from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC
-from utils import binge_mode, event, get_int, get_setting_bool, get_setting_int, jsonrpc, log as ulog, wait_for_abort
+from utils import (binge_mode, episode_summary, event, get_int, get_setting_bool, get_setting_int, jsonrpc, log as ulog,
+                   wait_for_abort)
 
 
 # Binge mode moves on this many seconds into the end credits when the setting is 0
@@ -160,7 +161,7 @@ class Api:
         self.data = {}
 
     def addon_data_received(self, data, encoding='base64'):
-        self.log('addon_data_received called with data %s' % data, 2)
+        self.log('Received add-on data with %s' % ', '.join(sorted(data)), 2)
         self.data = data
         self.encoding = encoding
 
@@ -259,23 +260,22 @@ class Api:
 
     def play_addon_item(self):
         if self.data.get('play_url'):
-            self.log('Playing the next episode directly: %(play_url)s' % self.data, 2)
+            self.log('Playing the next episode directly, with the add-on\'s play_url', 2)
             jsonrpc(method='Player.Open', params={'item': {'file': self.data.get('play_url')}})
         else:
-            message = 'Sending %(encoding)s data to add-on to play: %(play_info)s'
-            self.log(message % dict(encoding=self.encoding, **self.data), 2)  # pylint: disable=use-dict-literal
+            self.log('Sending the add-on its %s play_info to play the next episode' % self.encoding, 2)
             event(message=self.data.get('id'), data=self.data.get('play_info'), sender='upnextprovider', encoding=self.encoding)
 
     def handle_addon_lookup_of_next_episode(self):
         if not self.data:
             return None
-        self.log('handle_addon_lookup_of_next_episode episode returning data %s' % self.data.get('next_episode'), 2)
+        self.log('handle_addon_lookup_of_next_episode episode returning %s' % episode_summary(self.data.get('next_episode')), 2)
         return self.data.get('next_episode')
 
     def handle_addon_lookup_of_current_episode(self):
         if not self.data:
             return None
-        self.log('handle_addon_lookup_of_current episode returning data %s' % self.data.get('current_episode'), 2)
+        self.log('handle_addon_lookup_of_current episode returning %s' % episode_summary(self.data.get('current_episode')), 2)
         return self.data.get('current_episode')
 
     def notification_time(self, total_time=None):

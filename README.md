@@ -20,7 +20,7 @@ The add-on has various settings to fine-tune the experience, however the default
   * The notification time can be adjusted (defaults to 30 seconds before the end)
   * A credits delay can advance early when the provider supplies a credits offset (disabled by default). Back cancels the countdown and keeps the current episode playing; Pause freezes it with the video.
   * The default action can be configured, i.e. should it advance to the next episode (default) when the user does not respond, or stop
-  * "Highlighted Close counts as pressed" (off by default): when the countdown ends while Close is highlighted, the next episode doesn't play, as if Close had been pressed
+  * "Highlighted Close counts as pressed" (off by default): when the countdown ends while Close is highlighted, the next episode doesn't play, as if Close had been pressed. In a playlist, Kodi still plays the next item, unless Close is set to stop
   * "Stop at the end of a season" (off by default): no popup and no next episode when it belongs to a later season, even in Binge mode. Specials between the episodes don't count as a season's end. It doesn't apply to playlists, as Kodi plays their next item by itself
   * With "Enable on playlists", videos outside the library (e.g. files started with "Play from here") get the popup for the next playlist item
   * "Offer the next movie in a set" (off by default) shows the popup near the end of a library movie that belongs to a Kodi movie set, with the set's next movie in release order. Nothing starts by itself, whatever the play-next, Binge mode and credits settings say: the next movie only plays with Watch now, and with Close or Back the current one plays on to its end (unless Close is set to stop)
@@ -39,6 +39,10 @@ For a movie, an add-on can send `current_movie` with the Kodi library's `movieid
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### Unreleased
+- Keep file paths, artwork and add-on play data out of the log, as they can hold the password of a network share or an access token (@im85288)
+- Fix Up Next not starting the next episode, and the "Are you still watching?" count starting over, when an episode ends earlier than expected with the popup open (@im85288)
 
 ### v1.6.1 (2026-12-28)
 - Fix the Ukrainian help text of the Skip button setting showing in English (@im85288)

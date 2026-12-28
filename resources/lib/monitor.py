@@ -145,8 +145,10 @@ class UpNextMonitor(Monitor):
                 replaced = self.playback_manager.launch_up_next()
             except Exception:  # pylint: disable=broad-exception-caught
                 # One bad episode or add-on payload must not stop the service for the rest of the session
-                self.log('Up Next failed for %s:\n%s' % (current_file, format_exc()), 0)
+                self.log('Up Next failed for the playing video:\n%s' % format_exc(), 0)
                 clear_property('service.upnext.dialog')
+                # Nothing plays next now, so this video's end has to clear its state and add-on data
+                self.player.state.playing_next = False
                 replaced = False
             # Only an attempt that showed nothing because the add-on data hadn't arrived yet gets retried
             self._handled_without_data = None if had_addon_data or self.playback_manager.popup_shown else current_file
@@ -183,7 +185,7 @@ class UpNextMonitor(Monitor):
         except RuntimeError:
             return
         if playing_file and playing_file == self._handled_without_data == self.player.get_last_file():
-            self.log('Add-on data arrived for %s after it was handled without it, checking it again' % playing_file, 2)
+            self.log('Add-on data arrived after the video was handled without it, checking it again', 2)
             self.player.set_last_file(None)
         self._handled_without_data = None
 
@@ -277,7 +279,7 @@ class UpNextMonitor(Monitor):
 
         decoded_data, encoding = decode_json(data)
         if decoded_data is None:
-            self.log('Received data from sender %s is not JSON: %s' % (sender, data), 2)
+            self.log('Received data from sender %s is not JSON' % sender, 2)
             return
 
         self.clear_sleep_state()
