@@ -40,6 +40,9 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
+### Unreleased
+- Fix the Ukrainian help text of the Skip button setting showing in English (@im85288)
+
 ### v1.6.0 (2026-12-28)
 - Offer the next movie in a Kodi movie set near the end of a library movie, with a new setting (off by default). It only plays when chosen (@im85288)
 - Optionally treat a highlighted Close button as pressed when the countdown ends (@im85288)

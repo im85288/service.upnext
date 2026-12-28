@@ -395,7 +395,7 @@ msgstr "За скільки секунд до закінчення серії в
 msgctxt "#30916"
 msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
 msgstr "Коли доповнення рахує час початку титрів, перехід до наступної серії через стільки секунд. Використовуйте лише тоді, коли ці мітки часу збігаються з відео: з раннім переходом можна пропустити сцени після титрів. Якщо встановлено \"0\" - чекаємо завершення серії."
- 
+
 msgctxt "#30917"
 msgid "Show a Skip button during intros and recaps that the add-on marks."
 msgstr "Показати кнопку Пропустити під час вступу та переказу які виявлені доповненням."
