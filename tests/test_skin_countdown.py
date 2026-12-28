@@ -57,7 +57,8 @@ def test_credits_countdown_over_a_minute_uses_minutes(name):
 def test_simple_popups_have_one_ring_driven_by_the_add_on(name):
     rings = [control for control in controls(name) if 'nextupicons/' in (control.findtext('texture') or '')]
     assert [ring.findtext('texture') for ring in rings] == ['$INFO[Window.Property(remaining_icon),nextupicons/,.png]']
-    assert rings[0].find('visible') is None
+    # Always there for episodes; the next movie in a set never counts down
+    assert rings[0].findtext('visible') in (None, 'String.IsEmpty(Window.Property(movieset))')
 
 
 def test_new_labels_are_translatable():

@@ -48,8 +48,11 @@ class UpNextPlayer(Player):
             self.state.queued = False
 
     def is_trackable(self):
-        """Return True for a library episode, or for any video with a next item in a playlist Up Next follows"""
+        """Return True for a library episode, for a movie when the next one in its set is offered, or for
+        any video with a next item in a playlist Up Next follows"""
         if getCondVisibility('videoplayer.content(episodes)'):
+            return True
+        if get_setting_bool('nextMovieInSet') and getCondVisibility('videoplayer.content(movies)'):
             return True
         # Non-library videos (files played from a folder, "Play from here") only have a playlist to go on
         if not get_setting_bool('enablePlaylist') or not self.isPlayingVideo():
