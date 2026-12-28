@@ -294,3 +294,13 @@ def test_windows_name_the_set_instead_of_counting_down(style):
     for condition in sum(shown.values(), []):
         assert condition.startswith(('String.IsEmpty(Window.Property(movieset)) + ',
                                      'String.IsEqual(Window.Property(credits_countdown),true)'))
+
+
+@pytest.mark.parametrize('binge,delay', [(True, 0), (False, 5)])
+def test_movie_credits_are_never_cut_short(monkeypatch, binge, delay):
+    # A movie in a followed playlist uses the usual popup, which can move on during an episode's credits
+    monkeypatch.setattr(api, 'binge_mode', lambda: binge)
+    monkeypatch.setattr(api, 'get_setting_int', lambda key: delay)
+    data = {'notification_offset': 6000}
+    assert api.credits_autoplay_deadline(data, 6000, 7200) == 6000 + (delay or api.BINGE_CREDITS_DELAY)
+    assert api.credits_autoplay_deadline(dict(data, current_movie={'movieid': 1}), 6000, 7200) is None

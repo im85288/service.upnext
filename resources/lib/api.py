@@ -21,6 +21,9 @@ def credits_autoplay_deadline(data, play_time, total_time):
         delay = BINGE_CREDITS_DELAY
     if delay <= 0:
         return None
+    if data.get('current_movie'):
+        # A movie's credits always run, also when a playlist has something next
+        return None
     try:
         offset = float(data.get('notification_offset'))
     except (TypeError, ValueError):
