@@ -41,6 +41,9 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
+### Unreleased
+- Don't use the previous video's skip times after switching to another video without stopping, which could show its Skip button or skip the start (@im85288)
+
 ### v1.6.4 (2026-12-29)
 - Fix the next episode playing after Close or Back when the current video is the last of a playlist with several items (@im85288)
 - Keep running, and use your own notification time, when an add-on sends a `notification_time` or `notification_offset` that isn't a number (@im85288)

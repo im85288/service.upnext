@@ -2,6 +2,7 @@
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
 from copy import deepcopy
+from time import monotonic
 from traceback import format_exc
 from xbmc import Monitor
 from api import Api
@@ -14,12 +15,18 @@ from utils import clear_property, decode_json, get_property, get_setting_bool, g
 # How long to wait for a new file's own timing before accepting what Kodi reports (seconds)
 STALE_TIMING_WAIT = 10
 
+# Add-on data that arrived at most this long before a video replaced another is for the new one (seconds)
+EARLY_DATA = 5
+
 
 class UpNextMonitor(Monitor):
     """Service monitor for Kodi"""
     _timing = None  # (file, total time, play time) last seen while tracking
     _stale_waits = 0
     _handled_without_data = None  # file marked as handled before any add-on data arrived
+    _last_seen = None  # (file, when it was last seen playing)
+    _data_received = 0  # when the add-on data arrived
+    _data_since = 0  # add-on data from before this is for the previous video
     _closed_popup = None  # what a popup that was closed early needs to return after rewinding
 
     def __init__(self):
@@ -94,6 +101,7 @@ class UpNextMonitor(Monitor):
                 self.playback_manager.demo.hide()
                 continue
 
+            self.see_playing_file(current_file)
             self.remember_playback(current_file)
             if last_file and last_file == current_file:
                 # Already processed this playback before
@@ -129,7 +137,7 @@ class UpNextMonitor(Monitor):
 
             self._waiting_for = None
             try:
-                self.skipper.update(self.api.data, play_time)
+                self.skipper.update(self.skip_data(), play_time)
             except Exception:  # pylint: disable=broad-exception-caught
                 # A bad skip_segments payload must not stop the service or the popup
                 self.log('Skip button failed:\n%s' % format_exc(), 0)
@@ -168,6 +176,16 @@ class UpNextMonitor(Monitor):
             self.remember_playback()
 
         self.log('Service stopped', 0)
+
+    def see_playing_file(self, filename):
+        """Notice that a video replaced another, as Kodi sends no stop or end then and the add-on data stays"""
+        if self._last_seen and self._last_seen[0] != filename:
+            self._data_since = self._last_seen[1] - EARLY_DATA
+        self._last_seen = (filename, monotonic())
+
+    def skip_data(self):
+        """The add-on data for the Skip button, unless its times are the previous video's"""
+        return self.api.data if self._data_received >= self._data_since else {}
 
     def stale_timing(self, current_file, total_time, play_time):
         """Whether Kodi still reports the previous file's position and duration for a new file.
@@ -329,6 +347,7 @@ class UpNextMonitor(Monitor):
         self.playback_manager.handle_demo()
         decoded_data.update(id='%s_play_action' % sender.replace('.SIGNAL', ''))
         self.api.addon_data_received(decoded_data, encoding=encoding)
+        self._data_received = monotonic()
         self.forget_file_handled_without_data()
         self.player.enable_tracking()
         self.player.reset_queue()
