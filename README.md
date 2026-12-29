@@ -41,7 +41,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.6.4 (2026-12-29)
 - Fix the next episode playing after Close or Back when the current video is the last of a playlist with several items (@im85288)
 - Keep running, and use your own notification time, when an add-on sends a `notification_time` or `notification_offset` that isn't a number (@im85288)
 - Close the popup when the video is rewound to before its time, and show it again near the end, also after closing it with Back (@im85288)
