@@ -16,6 +16,7 @@ import tempfile
 import threading
 import time
 import xml.etree.ElementTree as ET
+import zlib
 
 LISTS = os.path.abspath(os.environ.get('KODI_LISTS') or 'kodi-lists')
 TOTAL = 120  # seconds the lists may take, for the last mirror's to be started
@@ -53,7 +54,7 @@ def download(addresses):
 def is_list(data):
     try:
         return ET.fromstring(gzip.decompress(data)).tag == 'addons'
-    except (OSError, EOFError, ET.ParseError):
+    except (OSError, EOFError, zlib.error, ET.ParseError):
         return False
 
 

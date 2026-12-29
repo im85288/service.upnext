@@ -13,6 +13,7 @@ jobs:
     name: Add-on testing
     # Pinned: ubuntu-latest (26.04) has no Python 3.8 or 3.9, and Kodi 19 ships Python 3.8
     runs-on: ubuntu-24.04
+    timeout-minutes: 10  # normally about 1; ends a test in which the service never stops
     env:
       PYTHONIOENCODING: utf-8
       PYTHONPATH: ${{ github.workspace }}/resources/lib:${{ github.workspace }}/tests
