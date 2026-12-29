@@ -46,3 +46,12 @@ def test_translations_keep_the_label_markup(folder):
                  if msgstr and msgctxt in english
                  and sorted(MARKUP.findall(msgstr)) != sorted(MARKUP.findall(english[msgctxt][0]))]
     assert not different
+
+
+@pytest.mark.parametrize('folder', FOLDERS, ids=lambda folder: folder.name)
+def test_popup_style_help_names_every_style(folder):
+    texts = strings(folder)
+    help_text = texts['#30900'][1] or texts['#30900'][0]
+    for style in ('#30038', '#30039', '#30045'):  # Simple, Fancy, Classic
+        name = texts[style][1] or texts[style][0]
+        assert name[:4].lower() in help_text.lower(), '%s is missing from #30900' % name  # the ending can differ

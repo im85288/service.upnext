@@ -47,6 +47,28 @@ def seconds(value):
         return None
 
 
+def names_video(data, details):
+    """Whether the current video in an add-on's data is the one with these details (show, season, episode, title),
+    as Kodi knows them. False also when too little is known to tell"""
+    video = data.get('current_episode') or data.get('current_movie')
+    if not details or not isinstance(video, dict):
+        return False
+    show, season, episode, title = details
+
+    def compare(ours, theirs):
+        """Whether two texts are the same, or None when one is missing"""
+        ours, theirs = (str(text or '').strip().casefold() for text in (ours, theirs))
+        return ours == theirs if ours and theirs else None
+
+    same_show, same_title = compare(video.get('showtitle'), show), compare(video.get('title'), title)
+    if same_show is False:
+        return False
+    numbers = get_int(video, 'season'), get_int(video, 'episode')
+    if all(isinstance(number, int) and number >= 0 for number in numbers + (season, episode)):
+        return numbers == (season, episode) and bool(same_show or same_title)
+    return bool(same_title)
+
+
 def is_later_season(current, upcoming):
     """Whether the next episode's season comes after the current one's. Specials (season 0) and missing
     numbers never count, as they can sit anywhere between the regular episodes"""

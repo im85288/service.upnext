@@ -41,6 +41,11 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
+### Unreleased
+- Show the popup when an add-on sends its data more than 5 seconds before its video starts, while the previous one still plays (@im85288)
+- Don't use the previous video's skip times or next episode when switching within seconds of its add-on data arriving (@im85288)
+- Mention the Classic style in the French, Italian and Simplified Chinese help of the popup style (@im85288)
+
 ### v1.6.5 (2026-12-29)
 - Don't use the previous video's skip times after switching to another video without stopping, which could show its Skip button or skip the start (@im85288)
 - Don't offer the episode that is already playing after switching to an add-on's last episode without stopping (@im85288)

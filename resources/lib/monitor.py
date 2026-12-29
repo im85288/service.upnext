@@ -5,9 +5,9 @@ from copy import deepcopy
 from time import monotonic
 from traceback import format_exc
 from xbmc import Monitor
-from api import Api
+from api import Api, names_video
 from playbackmanager import PlaybackManager
-from player import UpNextPlayer
+from player import UpNextPlayer, VIDEO_CHECK_DELAY
 from skip import Skipper
 from utils import clear_property, decode_json, get_property, get_setting_bool, get_setting_int, log as ulog, reload_settings
 
@@ -15,7 +15,8 @@ from utils import clear_property, decode_json, get_property, get_setting_bool, g
 # How long to wait for a new file's own timing before accepting what Kodi reports (seconds)
 STALE_TIMING_WAIT = 10
 
-# Add-on data that arrived at most this long before a video replaced another is for the new one (seconds)
+# Add-on data that arrived at most this long before a video replaced another is for the new one, unless the
+# video it names tells (seconds)
 EARLY_DATA = 5
 
 
@@ -24,7 +25,8 @@ class UpNextMonitor(Monitor):
     _timing = None  # (file, total time, play time) last seen while tracking
     _stale_waits = 0
     _handled_without_data = None  # file marked as handled before any add-on data arrived
-    _last_seen = None  # (file, when it was last seen playing)
+    _last_seen = None  # (file, when it was last seen playing, its details)
+    _replaced = None  # (the replaced video's details, whether the add-on data is old, when to decide without new details)
     _data_received = 0  # when the add-on data arrived
     _closed_popup = None  # what a popup that was closed early needs to return after rewinding
 
@@ -100,7 +102,7 @@ class UpNextMonitor(Monitor):
                 self.playback_manager.demo.hide()
                 continue
 
-            self.see_playing_file(current_file)
+            data_is_ours = self.see_playing_file(current_file)
             self.remember_playback(current_file)
             if last_file and last_file == current_file:
                 # Already processed this playback before
@@ -136,12 +138,12 @@ class UpNextMonitor(Monitor):
 
             self._waiting_for = None
             try:
-                self.skipper.update(self.api.data, play_time)
+                self.skipper.update(self.api.data if data_is_ours else {}, play_time)
             except Exception:  # pylint: disable=broad-exception-caught
                 # A bad skip_segments payload must not stop the service or the popup
                 self.log('Skip button failed:\n%s' % format_exc(), 0)
-            if not settled:
-                # The video only just started: too early to trust its times for the popup
+            if not settled or not data_is_ours:
+                # The video only just started: too early to trust its times, or the add-on data, for the popup
                 continue
             notification_time = self.api.notification_time(total_time=total_time)
             if total_time - play_time > notification_time:
@@ -177,12 +179,25 @@ class UpNextMonitor(Monitor):
         self.log('Service stopped', 0)
 
     def see_playing_file(self, filename):
-        """Forget the previous video's add-on data when a video replaced it, as Kodi sends no stop or end then"""
-        if (self._last_seen and self._last_seen[0] != filename and self.api.has_addon_data()
-                and self._data_received < self._last_seen[1] - EARLY_DATA):
-            self.log('Another video plays, forgetting the add-on data of the previous one', 2)
-            self.api.reset_addon_data()
-        self._last_seen = (filename, monotonic())
+        """Forget the previous video's add-on data when a video replaced it, as Kodi sends no stop or end then.
+        Returns False while it is too early to tell which of the two videos the data is for"""
+        details = self.player.video_details()
+        if self._last_seen and self._last_seen[0] != filename:
+            _, last_time, previous = self._last_seen
+            self._replaced = previous, self._data_received < last_time - EARLY_DATA, monotonic() + VIDEO_CHECK_DELAY
+        self._last_seen = (filename, monotonic(), details)
+        if not self._replaced:
+            return True
+        previous, is_old, decide_at = self._replaced
+        if self.api.has_addon_data():
+            if details and any(details[::3]) and details == previous and monotonic() < decide_at:
+                # Kodi can still have the previous video's details
+                return False
+            if not names_video(self.api.data, details) and (is_old or names_video(self.api.data, previous)):
+                self.log('Another video plays, forgetting the add-on data of the previous one', 2)
+                self.api.reset_addon_data()
+        self._replaced = None
+        return True
 
     def stale_timing(self, current_file, total_time, play_time):
         """Whether Kodi still reports the previous file's position and duration for a new file.
@@ -345,6 +360,7 @@ class UpNextMonitor(Monitor):
         decoded_data.update(id='%s_play_action' % sender.replace('.SIGNAL', ''))
         self.api.addon_data_received(decoded_data, encoding=encoding)
         self._data_received = monotonic()
+        self._replaced = None
         self.forget_file_handled_without_data()
         self.player.enable_tracking()
         self.player.reset_queue()

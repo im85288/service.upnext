@@ -50,6 +50,9 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
         def getPlayingFile(self):
             return value('filename', 'episode.mkv')
 
+        def video_details(self):
+            return None
+
         def getTotalTime(self):
             return value('zero_duration' if unavailable == 'zero_duration' else 'duration', 1200)
 

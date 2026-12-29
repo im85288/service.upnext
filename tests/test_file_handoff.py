@@ -5,6 +5,7 @@
 import pytest
 import api
 import monitor
+import player
 from test_playbackmanager import Stub
 
 EPISODE_1, EPISODE_2 = 'episode1.mkv', 'episode2.mkv'
@@ -35,7 +36,8 @@ class FakeApi:
 
 
 def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, back=False, settled=True):
-    """Run the service loop over (file, total time, play time) ticks.
+    """Run the service loop over (file, total time, play time) ticks. A tick can also have what Kodi knows of the
+    playing video: (show, season, episode, title).
 
     events maps a tick number to a function called with the monitor before that tick, e.g. to
     re-enable tracking or to deliver upnext_data. With back, the viewer closes every popup with Back. Returns the
@@ -73,6 +75,9 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
             if current()[0] is None:
                 raise RuntimeError
             return current()[0]
+
+        def video_details(self):
+            return current()[3] if len(current()) > 3 else None
 
         def getTotalTime(self):  # pylint: disable=invalid-name
             return current()[1]
@@ -135,7 +140,7 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
     monkeypatch.setattr(monitor, 'monotonic', lambda: 1000 + position['tick'])  # the loop runs once a second
     monkeypatch.setattr(monitor, 'get_property', lambda name: '')
     monkeypatch.setattr(monitor, 'get_setting_bool', lambda name: False)
-    monkeypatch.setattr(monitor, 'decode_json', lambda raw: (dict(NEXT_DATA), 'base64'))
+    monkeypatch.setattr(monitor, 'decode_json', lambda raw: (dict(raw or NEXT_DATA), 'base64'))
     instance = Monitor()
     instance.run()
     return instance
@@ -290,9 +295,9 @@ def test_replaying_a_stopped_video_is_not_a_rewind(monkeypatch):
     assert instance.api.data == {}
 
 
-def sent_by(name):
+def sent_by(name, data=''):
     """An event: this add-on sends upnext_data"""
-    return lambda instance: instance.onNotification('plugin.video.%s.SIGNAL' % name, 'Other.upnext_data', '')
+    return lambda instance: instance.onNotification('plugin.video.%s.SIGNAL' % name, 'Other.upnext_data', data)
 
 
 def test_skip_times_of_the_previous_video_are_not_used(monkeypatch):
@@ -336,3 +341,113 @@ def test_popup_uses_data_sent_for_the_new_video(monkeypatch):
     instance = run_ticks(monkeypatch, ticks, events=events)
     assert ids == ['plugin.video.second_play_action']
     assert instance.popups == [(EPISODE_2, 1480.0)]
+
+
+DETAILS_1, DETAILS_2 = ('Example Show', 1, 1, 'One'), ('Example Show', 1, 2, 'Two')
+OTHER_NUMBERS = ('Example Show', 2024, 102, 'Part two')  # Kodi's details of episode 2, unlike the add-on's
+FIRST, SECOND = 'plugin.video.first_play_action', 'plugin.video.second_play_action'
+
+
+def data_for(details):
+    """An add-on's data for the video with these details"""
+    current = dict(zip(('showtitle', 'season', 'episode', 'title'), details))
+    return {'current_episode': current, 'next_episode': {'title': 'Next'}}
+
+
+def switch(details, before=20, after=12):
+    """Ticks of episode 1, then of episode 2, of which Kodi has these details (the last ones stay)"""
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick, DETAILS_1) for tick in range(before)]
+    return ticks + [(EPISODE_2, 1500.0, 1.0 + tick, details[min(tick, len(details) - 1)]) for tick in range(after)]
+
+
+def test_data_sent_long_before_its_video_starts_is_used(monkeypatch):
+    # The add-on sends its data, then looks for a stream for 10 s while episode 1 still plays
+    ticks = switch([DETAILS_2]) + [(EPISODE_2, 1500.0, 1480.0, DETAILS_2)]
+    instance = run_ticks(monkeypatch, ticks, events={10: sent_by('second', data_for(DETAILS_2))})
+    assert instance.skip_ids[20:] == [SECOND] * 13
+    assert instance.popups == [(EPISODE_2, 1480.0)]
+
+
+def test_data_of_the_previous_video_is_not_used_after_a_quick_switch(monkeypatch):
+    # Next was pressed 2 s after the data for episode 1 arrived
+    ticks = switch([DETAILS_2]) + [(EPISODE_2, 1500.0, 1480.0, DETAILS_2)]
+    instance = run_ticks(monkeypatch, ticks, events={18: sent_by('first', data_for(DETAILS_1))})
+    assert instance.skip_ids[18:] == [FIRST] * 2 + [None] * 13
+    assert instance.popups == []
+
+
+@pytest.mark.parametrize('sender,details,used', [('first', DETAILS_1, None), ('second', DETAILS_2, SECOND)])
+def test_data_waits_while_kodi_has_the_previous_videos_details(monkeypatch, sender, details, used):
+    instance = run_ticks(monkeypatch, switch([DETAILS_1] * 3 + [DETAILS_2]), events={10: sent_by(sender, data_for(details))})
+    assert instance.skip_ids[20:] == [None] * 3 + [used] * 9
+
+
+def test_popup_waits_until_it_is_clear_which_video_the_data_is_for(monkeypatch):
+    ticks = switch([DETAILS_1], after=0) + [(EPISODE_2, 1520.0, 1480.0 + tick, DETAILS_1 if tick < 3 else DETAILS_2) for tick in range(5)]
+    instance = run_ticks(monkeypatch, ticks, events={10: sent_by('second', data_for(DETAILS_2))})
+    assert instance.popups == [(EPISODE_2, 1483.0)]
+
+
+@pytest.mark.parametrize('sent,used', [(10, None), (17, SECOND)])  # 10 s and 3 s before episode 2 starts
+@pytest.mark.parametrize('details', [OTHER_NUMBERS, ('', -1, -1, ''), None])
+def test_when_the_data_arrived_decides_without_matching_details(monkeypatch, details, sent, used):
+    instance = run_ticks(monkeypatch, switch([details]), events={sent: sent_by('second', data_for(DETAILS_2))})
+    assert instance.skip_ids[20:] == [used] * 12
+
+
+def test_the_wait_for_new_details_ends(monkeypatch):
+    # Kodi has the same details for both videos, and the data names neither
+    same = ('', -1, -1, 'Play')
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick, same) for tick in range(20)] + switch([same], before=0)
+    instance = run_ticks(monkeypatch, ticks, events={17: sent_by('second', data_for(DETAILS_2))})
+    assert instance.skip_ids[20:] == [None] * monitor.VIDEO_CHECK_DELAY + [SECOND] * (12 - monitor.VIDEO_CHECK_DELAY)
+
+
+def test_the_same_episode_from_another_source_keeps_its_data(monkeypatch):
+    ticks = switch([DETAILS_1]) + [(EPISODE_2, 1500.0, 1480.0, DETAILS_1)]
+    instance = run_ticks(monkeypatch, ticks, events={2: sent_by('first', data_for(DETAILS_1))})
+    assert instance.popups == [(EPISODE_2, 1480.0)]
+
+
+def test_data_that_arrives_during_the_wait_is_used_at_once(monkeypatch):
+    events = {10: sent_by('first', data_for(DETAILS_1)), 21: sent_by('second', data_for(DETAILS_2))}
+    instance = run_ticks(monkeypatch, switch([DETAILS_1] * 4 + [DETAILS_2]), events=events)
+    assert instance.skip_ids[20:] == [None] + [SECOND] * 11
+
+
+@pytest.mark.parametrize('video,details,expected', [
+    ({'showtitle': 'Example Show', 'season': 1, 'episode': 2}, DETAILS_2, True),
+    ({'showtitle': ' example show', 'season': '1', 'episode': '2', 'title': 'Another title'}, DETAILS_2, True),
+    ({'season': 1, 'episode': 2, 'title': 'Two'}, DETAILS_2, True),
+    ({'showtitle': 'Example Show', 'title': 'Two'}, DETAILS_2, True),
+    ({'title': 'Example Movie'}, ('', -1, -1, 'Example Movie'), True),
+    ({'showtitle': 'Example Show', 'season': 1, 'episode': 1, 'title': 'Two'}, DETAILS_2, False),
+    ({'showtitle': 'Another Show', 'season': 1, 'episode': 2, 'title': 'Two'}, DETAILS_2, False),
+    ({'season': 1, 'episode': 2}, DETAILS_2, False),  # any show has one
+    ({'showtitle': 'Example Show'}, DETAILS_2, False),
+    ({'showtitle': None, 'season': None, 'episode': 'x', 'title': None}, ('', -1, -1, ''), False),
+    ({}, DETAILS_2, False),
+    ({'title': 'Two'}, None, False),
+    (None, DETAILS_2, False),
+    ('Two', DETAILS_2, False),
+])
+def test_names_video(video, details, expected):
+    assert api.names_video({'current_episode': video}, details) is expected
+
+
+def test_data_for_a_movie_names_it():
+    data = {'current_movie': {'title': 'Example Movie'}}
+    assert api.names_video(data, ('', -1, -1, 'Example Movie'))
+    assert not api.names_video(data, DETAILS_1)
+
+
+def test_video_details_come_from_kodi(monkeypatch):
+    tag = Stub(getTVShowTitle=lambda: 'Example Show', getSeason=lambda: 1, getEpisode=lambda: 2, getTitle=lambda: 'Two')
+    instance = player.UpNextPlayer()
+    monkeypatch.setattr(instance, 'getVideoInfoTag', lambda: tag, raising=False)
+    assert instance.video_details() == DETAILS_2
+
+    def not_playing():
+        raise RuntimeError('Kodi is not playing any videofile')
+    monkeypatch.setattr(instance, 'getVideoInfoTag', not_playing, raising=False)
+    assert instance.video_details() is None

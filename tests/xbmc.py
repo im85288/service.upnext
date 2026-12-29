@@ -221,6 +221,10 @@ class VideoInfoTag:
         ''' A stub implementation for the xbmc VideoInfoTag class getTVShowTitle() method '''
         return ''
 
+    def getTitle(self):
+        ''' A stub implementation for the xbmc VideoInfoTag class getTitle() method '''
+        return ''
+
     def getPlayCount(self):
         ''' A stub implementation for the xbmc VideoInfoTag class getPlayCount() method '''
         return 0

@@ -350,7 +350,7 @@ msgstr "显示“还在看吗？（经典）”弹窗…"
 
 msgctxt "#30900"
 msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
-msgstr "华丽模式在变暗的视频画面上显示下一集：剧集标志、剧集详情、剧情简介和剧照。简约模式则显示一个紧凑的弹窗。"
+msgstr "华丽模式在变暗的视频画面上显示下一集：剧集标志、剧集详情、剧情简介和剧照。经典模式在屏幕顶部显示一个横条，包含该集的剧照、详情和结束时间，视频仍然可见。简约模式则显示一个紧凑的弹窗。"
 
 msgctxt "#30901"
 msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
