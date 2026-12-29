@@ -44,6 +44,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 ### Unreleased
 - Don't use the previous video's skip times after switching to another video without stopping, which could show its Skip button or skip the start (@im85288)
 - Don't offer the episode that is already playing after switching to an add-on's last episode without stopping (@im85288)
+- Translate all remaining texts in 21 languages. Corrections by native speakers are welcome (@im85288)
 
 ### v1.6.4 (2026-12-29)
 - Fix the next episode playing after Close or Back when the current video is the last of a playlist with several items (@im85288)

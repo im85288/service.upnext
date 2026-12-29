@@ -90,6 +90,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Debug"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Classica"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Prossimo Episodio"
@@ -125,6 +129,14 @@ msgstr "La visione continuerà tra [COLOR FFFF4081]$INFO[Window.Property(remaini
 msgctxt "#30057"
 msgid "Now finishing"
 msgstr "In conclusione"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Prossimo in $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} di {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -272,6 +284,18 @@ msgctxt "#30653"
 msgid "Are you still watching?"
 msgstr "Stai ancora guardando?"
 
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Proponi il prossimo film di una saga"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "\"Chiudi\" evidenziato vale come premuto"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Fermati alla fine di una stagione"
+
 msgctxt "#30700"
 msgid "Expert"
 msgstr "Esperto"
@@ -315,6 +339,14 @@ msgstr "Mostra un popup StillWatchingSimple…"
 msgctxt "#30813"
 msgid "Test Skip button"
 msgstr "Prova il pulsante Salta"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Mostra un popup UpNextClassic…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Mostra un popup StillWatchingClassic…"
 
 msgctxt "#30900"
 msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
@@ -411,3 +443,15 @@ msgstr "Vai a 15 secondi dalla fine di ogni episodio per visualizzare il popup s
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
 msgstr "Mostra questa finestra con un episodio della tua libreria per visualizzarne l'aspetto."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Verso la fine di un film della libreria che appartiene a una saga, proponi il film successivo della saga. Viene riprodotto solo se scegli Guarda ora, anche in modalità maratona; altrimenti il film in corso prosegue fino alla fine."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Se Chiudi è evidenziato quando termina il conto alla rovescia, consideralo premuto invece di riprodurre il prossimo episodio. Quando al suo posto è mostrato Stop, l'episodio si interrompe."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Non proporre né riprodurre il prossimo episodio quando inizia una nuova stagione, nemmeno in modalità maratona. Non vale per le playlist, perché Kodi riproduce da solo il loro elemento successivo."
