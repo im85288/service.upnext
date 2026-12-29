@@ -70,6 +70,8 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
             self.last_file = filename
 
         def getPlayingFile(self):  # pylint: disable=invalid-name
+            if current()[0] is None:
+                raise RuntimeError
             return current()[0]
 
         def getTotalTime(self):  # pylint: disable=invalid-name
@@ -90,14 +92,18 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
             self.api = FakeApi(addon_data)
             self.playback_manager = Stub(launch_up_next=self.launch_up_next, popup_shown=False, return_count=None, check_previous_watched=lambda: None,
                                          resume_next_episode=lambda: None, demo=Stub(hide=lambda: None), handle_demo=lambda: None)
-            self.skips = []
-            self.skipper = Stub(update=lambda data, play_time: self.skips.append(play_time), hide=lambda: None, reset=lambda: None)
+            self.skips, self.skip_ids = [], []
+            self.skipper = Stub(update=self.update_skipper, hide=lambda: None, reset=lambda: None)
             self._sleep_state = None
             self._wake_retries = 0
             self._playback_state = None
             self._waiting_for = None
             self.messages = []
             self.popups = []
+
+        def update_skipper(self, data, play_time):
+            self.skips.append(play_time)
+            self.skip_ids.append(data.get('id'))
 
         def launch_up_next(self):
             # Like PlaybackManager: a popup needs add-on data, or a library episode to look up
@@ -126,6 +132,7 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
         def log(self, msg, level=1):
             self.messages.append(msg)
 
+    monkeypatch.setattr(monitor, 'monotonic', lambda: 1000 + position['tick'])  # the loop runs once a second
     monkeypatch.setattr(monitor, 'get_property', lambda name: '')
     monkeypatch.setattr(monitor, 'get_setting_bool', lambda name: False)
     monkeypatch.setattr(monitor, 'decode_json', lambda raw: (dict(NEXT_DATA), 'base64'))
@@ -281,3 +288,30 @@ def test_replaying_a_stopped_video_is_not_a_rewind(monkeypatch):
     instance = run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=NEXT_DATA, back=True, events=events)
     assert instance.popups == [(EPISODE_1, 1750.0)]
     assert instance.api.data == {}
+
+
+def sent_by(name):
+    """An event: this add-on sends upnext_data"""
+    return lambda instance: instance.onNotification('plugin.video.%s.SIGNAL' % name, 'Other.upnext_data', '')
+
+
+def test_skip_times_of_the_previous_video_are_not_used(monkeypatch):
+    # Next was pressed before the popup, so Kodi sends no stop. The add-on's data for episode 2 arrives 3 s later
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(EPISODE_2, 1500.0, 1.0 + tick) for tick in range(5)]
+    instance = run_ticks(monkeypatch, ticks, events={0: sent_by('first'), 13: sent_by('second')})
+    first, second = 'plugin.video.first_play_action', 'plugin.video.second_play_action'
+    assert instance.skip_ids == [first] * 10 + [None] * 3 + [second] * 2
+
+
+@pytest.mark.parametrize('opening', [0, 8])  # seconds in which Kodi reports no playing file
+def test_skip_times_sent_just_before_the_video_starts_are_used(monkeypatch, opening):
+    ticks = ([(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(None, 0, 0)] * opening
+             + [(EPISODE_2, 1500.0, 1.0), (EPISODE_2, 1500.0, 2.0)])
+    instance = run_ticks(monkeypatch, ticks, events={1: sent_by('first'), 8: sent_by('second')})
+    assert instance.skip_ids[-2:] == ['plugin.video.second_play_action'] * 2
+
+
+def test_skip_times_stay_when_the_same_video_plays_on(monkeypatch):
+    ticks = [(EPISODE_1, 1500.0, 1.0 + tick) for tick in range(30)]
+    instance = run_ticks(monkeypatch, ticks, events={1: sent_by('first')})
+    assert instance.skip_ids == [None] + ['plugin.video.first_play_action'] * 29
