@@ -56,6 +56,9 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
         def getTime(self):
             return value('time', 1190)
 
+        def check_started_video(self):
+            return True
+
     def hide_demo():
         attempts['hidden'] = attempts.get('hidden', 0) + 1
 
@@ -63,7 +66,7 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
         def __init__(self):
             self.player = Player()
             self.api = Stub(notification_time=lambda **kwargs: 30, data={}, encoding='base64')
-            self.playback_manager = Stub(popup_shown=True, check_previous_watched=lambda: None, resume_next_episode=lambda: None,
+            self.playback_manager = Stub(popup_shown=True, return_count=None, check_previous_watched=lambda: None, resume_next_episode=lambda: None,
                                          launch_up_next=launch or (lambda: events.append('popup') or replaced), demo=Stub(hide=hide_demo))
             self.skipper = Skipper(self.player)
             self.ticks = 0

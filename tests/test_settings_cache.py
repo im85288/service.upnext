@@ -4,6 +4,7 @@
 
 import pytest
 import monitor
+import state
 import utils
 
 SAVED = {'disableNextUp': 'false', 'playedInARow': '3'}
@@ -56,3 +57,14 @@ def test_changed_settings_are_read_after_on_settings_changed(addon):
     monitor.UpNextMonitor.onSettingsChanged(object.__new__(monitor.UpNextMonitor))
     assert utils.get_setting_bool('disableNextUp') is True
     assert addon.created == 2
+
+
+def test_include_watched_follows_the_setting(monkeypatch):
+    # The state is made when playback stops, so a change after that must still reach the next video
+    values = {'includeWatched': False}
+    monkeypatch.setattr(state.State, '_shared_state', {})
+    monkeypatch.setattr(state, 'get_setting_bool', lambda key: values[key])
+    current = state.State()
+    assert current.include_watched is False
+    values['includeWatched'] = True
+    assert current.include_watched is True

@@ -25,9 +25,8 @@ def popups(monkeypatch):
         class Player(player.UpNextPlayer):
             def __init__(self):  # pylint: disable=super-init-not-called
                 self.state = Stub(last_file=None, track=False, pause=False, queued=False, playing_next=False,
-                                  played_in_a_row=1, current_tv_show_id=None)
+                                  played_in_a_row=1, current_tv_show_id=None, check_video_at=None)
                 self.api = Stub(has_addon_data=lambda: {}, reset_addon_data=lambda: None)
-                self.monitor = Stub(waitForAbort=lambda seconds: False)
 
             def getPlayingFile(self):  # pylint: disable=invalid-name
                 if current()[0] is None:
@@ -48,7 +47,7 @@ def popups(monkeypatch):
                 self.player = Player()
                 self.api = Stub(data={}, encoding='base64', notification_time=lambda total_time: 30)
                 self.playback_manager = Stub(
-                    popup_shown=True, launch_up_next=lambda: shown.append(current()[0]), check_previous_watched=lambda: None,
+                    popup_shown=True, return_count=None, launch_up_next=lambda: shown.append(current()[0]), check_previous_watched=lambda: None,
                     resume_next_episode=lambda: None, demo=Stub(hide=lambda: None))
                 self.skipper = Stub(update=lambda *args: None, hide=lambda: None, reset=lambda: None)
                 self._sleep_state = self._playback_state = self._waiting_for = None
@@ -71,6 +70,7 @@ def popups(monkeypatch):
         # Up Next follows everything here but the clip
         monkeypatch.setattr(player, 'getCondVisibility', lambda condition: current()[0] != CLIP and 'episodes' in condition)
         monkeypatch.setattr(player, 'get_setting_bool', lambda key: False)
+        monkeypatch.setattr(player, 'monotonic', lambda: 10 * now['tick'])
         monkeypatch.setattr(monitor, 'get_property', lambda name: '')
         monkeypatch.setattr(monitor, 'get_setting_bool', lambda name: False)
         Monitor().run()
@@ -91,8 +91,8 @@ def test_going_back_shows_the_popup_again(popups, between):
 def test_both_videos_get_their_popup(popups):
     assert popups(
         (FIRST, START, 'onAVStarted'), (FIRST, END),
-        (SECOND, START, 'onAVStarted'), (SECOND, END),
-        (FIRST, START, 'onAVStarted'), (FIRST, END),
+        (SECOND, START, 'onAVStarted'), (SECOND, 600.0), (SECOND, END),
+        (FIRST, START, 'onAVStarted'), (FIRST, 600.0), (FIRST, END),
     ) == [FIRST, SECOND, FIRST]
 
 
