@@ -45,6 +45,14 @@ class UpNextPlayer(Player):
     def enable_tracking(self):
         self.state.track = True
 
+    def video_details(self):
+        """Return the playing video's show, season, episode and title as Kodi knows them, or None"""
+        try:
+            tag = self.getVideoInfoTag()
+            return tag.getTVShowTitle(), tag.getSeason(), tag.getEpisode(), tag.getTitle()
+        except RuntimeError:
+            return None
+
     def reset_queue(self):
         if self.state.queued:
             self.api.reset_queue()
