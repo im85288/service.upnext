@@ -309,6 +309,7 @@ class UpNextMonitor(Monitor):
             return
         if method == 'Player.OnStop':
             self._waiting_for = None
+            self._closed_popup = None  # playing the same file again isn't rewinding
             self.skipper.reset()
             if not self._sleep_state:
                 self._playback_state = None

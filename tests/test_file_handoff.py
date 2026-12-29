@@ -273,3 +273,11 @@ def test_skip_button_works_before_the_popup_may_open(monkeypatch, settled, popup
     instance = run_ticks(monkeypatch, [(EPISODE_1, 1800.0, 1750.0)], addon_data=NEXT_DATA, settled=settled)
     assert instance.skips == [1750.0]
     assert instance.popups == popups
+
+
+def test_replaying_a_stopped_video_is_not_a_rewind(monkeypatch):
+    # Stopped and started again between two passes of the service loop, so the same file is back at its start
+    events = {2: lambda instance: instance.onNotification('xbmc', 'Player.OnStop', '{}')}
+    instance = run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=NEXT_DATA, back=True, events=events)
+    assert instance.popups == [(EPISODE_1, 1750.0)]
+    assert instance.api.data == {}
