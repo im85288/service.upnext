@@ -51,21 +51,3 @@ jobs:
       if: contains(env.TESTS_ENABLED, matrix.python-version)
       uses: codecov/codecov-action@v3
       continue-on-error: true
-    - name: Fix coverage.xml source path
-      if: contains(env.TESTS_ENABLED, matrix.python-version)
-      run: sed -i 's@'$GITHUB_WORKSPACE'@/github/workspace/@g' coverage.xml
-      continue-on-error: true
-    - name: Analyze with SonarCloud
-      if: contains(env.TESTS_ENABLED, matrix.python-version)
-      uses: SonarSource/sonarcloud-github-action@master
-      with:
-        args: >
-          -Dsonar.organization=im85288
-          -Dsonar.projectKey=im85288_service.upnext
-          -Dsonar.sources=resources/lib/
-          -Dsonar.tests=tests/
-          -Dsonar.python.coverage.reportPaths=coverage.xml
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      continue-on-error: true
