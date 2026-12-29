@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
-from xbmc import getCondVisibility, Player, PlayList, Monitor
+from time import monotonic
+from xbmc import getCondVisibility, Player, PlayList
 from api import Api
 from state import State
 from utils import get_setting_bool
@@ -9,6 +10,9 @@ from utils import get_setting_bool
 # Times the viewer stopped playback. It lives here rather than on UpNextPlayer because Kodi 22 doesn't
 # allow assigning class attributes of an xbmc.Player subclass.
 _STOP_COUNT = [0]
+
+# How long Kodi may take to know what a started video is and to report its own times (seconds)
+VIDEO_CHECK_DELAY = 5
 
 
 def stop_count():
@@ -24,7 +28,6 @@ class UpNextPlayer(Player):
     def __init__(self):
         self.api = Api()
         self.state = State()
-        self.monitor = Monitor()
         Player.__init__(self)
 
     def set_last_file(self, filename):
@@ -70,17 +73,28 @@ class UpNextPlayer(Player):
         except RuntimeError:
             pass  # playback is already over
 
-    def _check_video(self):
-        self.monitor.waitForAbort(5)
-        if not self.is_trackable():
-            return
-        self.state.track = True
+    def _video_started(self):
+        # Don't wait here: Kodi runs this callback on the service's own thread, so the service loop, and
+        # with it the Skip button, would stand still
+        self.state.check_video_at = monotonic() + VIDEO_CHECK_DELAY
+
+    def check_started_video(self):
+        """Follow a video that started if Up Next has something to offer for it, once Kodi has had the time
+        to know what it is. Returns False while it is too early for that, and for a popup"""
+        if self.state.check_video_at is None:
+            return True
+        if monotonic() < self.state.check_video_at:
+            return False
+        self.state.check_video_at = None
+        if self.is_trackable():
+            self.state.track = True
+        return True
 
     if callable(getattr(Player, 'onAVStarted', None)):
         def onAVStarted(self):  # pylint: disable=invalid-name
             """Will be called when Kodi has a video or audiostream"""
             self._forget_other_file()
-            self._check_video()
+            self._video_started()
 
         def onPlayBackStarted(self):  # pylint: disable=invalid-name
             """Will be called when kodi starts playing a file"""
@@ -90,7 +104,7 @@ class UpNextPlayer(Player):
             """Will be called when kodi starts playing a file"""
             self.reset_queue()
             self._forget_other_file()
-            self._check_video()
+            self._video_started()
 
     def onPlayBackPaused(self):  # pylint: disable=invalid-name
         self.state.pause = True

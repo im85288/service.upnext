@@ -45,7 +45,7 @@ def test_notification_time_keeps_priority_without_changing_credits_start(monkeyp
 def run_credits(monkeypatch):
     def run(action=None, offset=120, delay=6, mode=0, source='addon', queued=False, still=False, pause=False,
             replace=False, runtime=None, timed=False, late=None, pause_until_next=False, switched_mode=None,
-            playlist_edit=None, focus=None, close_when_highlighted=False, stop_after_close=True):
+            playlist_edit=None, focus=None, close_when_highlighted=False, stop_after_close=True, rewind=None):
         events, popups = [], []
         clock = Stub(time=120.0, ticks=0, active=True, file='current.mkv', replaced=None, window={}, error=None,
                      playlist_checks=[])
@@ -133,6 +133,8 @@ def run_credits(monkeypatch):
                     popups[1].stillwatching = True
                 else:
                     popups[1 if still or timed else 0].onClick(3013 if action == 'stop' else 3012)
+            if rewind is not None and clock.ticks == 2:
+                clock.time = rewind
             if replace and clock.ticks == 2:
                 # Another episode starts and keeps playing past the original credits deadline
                 clock.file = 'replacement.mkv'
@@ -200,7 +202,7 @@ def run_credits(monkeypatch):
         monkeypatch.setattr(playbackmanager, 'wait_for_abort', sleep)
         monkeypatch.setattr(playbackmanager, 'UpNext', Popup)
         monkeypatch.setattr(playbackmanager, 'StillWatching', StillPopup)
-        manager = Manager()
+        manager = clock.manager = Manager()
         try:
             clock.replaced = manager.launch_up_next()
         except Exception as exc:  # pylint: disable=broad-exception-caught
@@ -434,3 +436,54 @@ def test_an_answer_wins_over_the_highlight(run_credits, action, expected):
 def test_still_watching_ignores_the_highlight(run_credits):
     results = [run_credits(still=True, focus=3013, close_when_highlighted=enabled)[0] for enabled in (False, True)]
     assert results[0] == results[1] and 'addon-next' not in results[0]
+
+
+@pytest.mark.parametrize('still', [False, True])
+@pytest.mark.parametrize('queued', [False, True])
+def test_rewinding_closes_the_popup_until_it_is_due_again(run_credits, still, queued):
+    # The popup opened at 120 of 200 seconds
+    events, state, clock, _ = run_credits(rewind=30.0, still=still, queued=queued)
+    assert clock.replaced is False and clock.error is None
+    assert clock.time < 32, 'The popup stayed open'
+    assert 'close' in events and clock.window == {}
+    assert not {'stop', 'addon-next', 'playlist-next', 'watched'} & set(events)
+    assert events.count('dequeue') == int(queued)
+    assert state.playing_next is False and state.played_in_a_row == 1
+    # The service loop needs the add-on's data for when the popup returns
+    assert clock.manager.return_count == 1 and 'reset' not in events
+
+
+def test_going_back_a_little_keeps_the_popup(run_credits):
+    # Two seconds before the popup's time: closing it to open it again right away would only flicker
+    events, _, clock, _ = run_credits(rewind=118.0)
+    assert clock.time >= 126
+    assert events.count('addon-next') == 1 and clock.manager.return_count is None
+
+
+@pytest.mark.parametrize('action,returns', [('back', True), ('stop', False), ('watch', False)])
+@pytest.mark.parametrize('still', [False, True])
+def test_only_back_lets_the_popup_return(run_credits, action, returns, still):
+    events, _, clock, _ = run_credits(action=action, still=still, stop_after_close=False)
+    assert clock.manager.return_count == (1 if returns else None)
+    assert ('reset' in events) is not returns
+
+
+@pytest.mark.parametrize('value,expected', [
+    ('150', 150), (150.9, 150), ('150.5', 150),
+    ('2:30', None), ('soon', None), ([150], None), ({'at': 150}, None), (float('nan'), None), (float('inf'), None),
+])
+@pytest.mark.parametrize('key', ['notification_time', 'notification_offset'])
+def test_addon_times_that_are_not_numbers_are_ignored(monkeypatch, key, value, expected):
+    # The service loop reads this every second: an error here stopped the service until Kodi restarted
+    monkeypatch.setattr(api, 'get_setting_bool', lambda name: False)
+    monkeypatch.setattr(api, 'get_setting_int', lambda name: 30)
+    instance = object.__new__(api.Api)
+    messages = []
+    instance.log = lambda msg, level=2: messages.append(msg)
+    instance.addon_data_received({key: value})
+    if expected is None:
+        assert instance.notification_time(total_time=200) == 30
+        assert messages[-1] == "Ignoring the add-on's %s, as it is not a number of seconds" % key
+    else:
+        assert instance.notification_time(total_time=200) == (expected if key == 'notification_time' else 200 - expected)
+        assert len(messages) == 1

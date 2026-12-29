@@ -19,6 +19,7 @@ The add-on has various settings to fine-tune the experience, however the default
   * With the optional arrow-seeking mode enabled, arrows seek the video while playback controls have focus. Use the Context Menu action to switch between playback focus and the popup buttons; on some remotes this is a long press of OK. The default arrow behavior is unchanged when the option is disabled.
   * The notification time can be adjusted (defaults to 30 seconds before the end)
   * A credits delay can advance early when the provider supplies a credits offset (disabled by default). Back cancels the countdown and keeps the current episode playing; Pause freezes it with the video.
+  * Rewinding to before the popup's time closes an open popup. It comes back near the end, also when it was closed with Back, but not after Close
   * The default action can be configured, i.e. should it advance to the next episode (default) when the user does not respond, or stop
   * "Highlighted Close counts as pressed" (off by default): when the countdown ends while Close is highlighted, the next episode doesn't play, as if Close had been pressed. In a playlist, Kodi still plays the next item, unless Close is set to stop
   * "Stop at the end of a season" (off by default): no popup and no next episode when it belongs to a later season, even in Binge mode. Specials between the episodes don't count as a season's end. It doesn't apply to playlists, as Kodi plays their next item by itself
@@ -39,6 +40,14 @@ For a movie, an add-on can send `current_movie` with the Kodi library's `movieid
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### Unreleased
+- Fix the next episode playing after Close or Back when the current video is the last of a playlist with several items (@im85288)
+- Keep running, and use your own notification time, when an add-on sends a `notification_time` or `notification_offset` that isn't a number (@im85288)
+- Close the popup when the video is rewound to before its time, and show it again near the end, also after closing it with Back (@im85288)
+- Apply a change of "Include already watched episodes" from the next video on, instead of one viewing session later (@im85288)
+- Fill in the popup when an add-on sends a rating that isn't a number, instead of leaving it empty (@im85288)
+- Skip a recap or intro at the start of a video, and continue a partly watched next episode, about 4 seconds sooner (@im85288)
 
 ### v1.6.3 (2026-12-28)
 - Show "Next Episode" in the popup instead of a playlist item's URL, and keep that URL out of the log, as it can hold a password or an access token (@im85288)

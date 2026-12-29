@@ -104,7 +104,7 @@ def test_nothing_playing_is_no_movie():
 def run(monkeypatch, library):
     def _run(action=None, data=None, settings=None, position=False, change=None, playing=None):
         events, pages, window = [], [], {}
-        clock = Stub(time=100.0, file='movie1.mkv')
+        clock = Stub(time=100.0, file='movie1.mkv', rewound=False)
         # What the last episode left behind
         state = Stub(playing_next=True, queued=False, track=True, include_watched=False, pause=False, play_mode=0,
                      current_episode_id=42, current_tv_show_id=7, played_in_a_row=2,
@@ -142,6 +142,8 @@ def run(monkeypatch, library):
                     raise ValueError('broken window')
                 if change in ('replaced', 'stopped'):
                     clock.file = 'other.mkv' if change == 'replaced' else None
+                if change == 'rewound' and not clock.rewound:
+                    clock.time, clock.rewound = 20.0, True
                 if action:
                     {'watch': lambda page: page.onClick(3012), 'close': lambda page: page.onClick(3013),
                      'back': lambda page: page.onAction(92)}[action](pages[0])
@@ -155,7 +157,8 @@ def run(monkeypatch, library):
                                    isPlaying=lambda: True, stop=lambda: events.append('stop'))
                 item = playing or {'type': 'movie', 'id': 1}
                 self.api = Stub(has_addon_data=lambda: data or {}, get_now_playing=lambda: {'result': {'item': item}},
-                                reset_addon_data=lambda: events.append('reset'))
+                                reset_addon_data=lambda: events.append('reset'),
+                                is_before_popup=lambda play_time, total_time: total_time - play_time > 15)
                 self.play_item = Stub(get_playlist_position=lambda: position, get_next=lambda: events.append('episodes') or (None, 'library'))
 
             def log(self, *args):
@@ -233,6 +236,14 @@ def test_other_endings_play_and_stop_nothing(run, change, replaced):
     result = run(change=change)
     assert result.opened == [] and 'stop' not in result.events
     assert result.manager.replaced is replaced
+
+
+@pytest.mark.parametrize('action,change,returns', [(None, 'rewound', True), ('back', None, True), ('close', None, False)])
+def test_popup_can_return_after_back_or_rewinding(run, action, change, returns):
+    result = run(action, change=change)
+    assert result.opened == [] and 'stop' not in result.events and result.manager.replaced is False
+    assert result.manager.return_count == (2 if returns else None)
+    assert ('reset' in result.events) is not returns  # the service loop needs the add-on's data for that
 
 
 def test_an_error_closes_the_popup(run):

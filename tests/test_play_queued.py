@@ -101,3 +101,23 @@ def test_play_queued_item_with_an_empty_playlist(rpc):
     answers['Playlist.GetItems'] = {'result': {'limits': {'total': 0}}}
     assert api.play_queued_item() is False
     assert [method for method, _ in calls] == ['Playlist.GetItems']
+
+
+@pytest.mark.parametrize('playlist,position,left', [
+    (['playing', 'queued'], 0, ['playing']),
+    (['first', 'second', 'playing', 'queued'], 2, ['first', 'second', 'playing']),
+    (['playing', 'queued', 'added meanwhile'], 0, ['playing', 'added meanwhile']),
+    (['queued'], -1, []),                   # the video didn't play from the playlist
+    (['left over', 'queued'], -1, ['left over']),
+    ([], -1, []),
+])
+def test_dequeue_removes_the_queued_item(monkeypatch, playlist, position, left):
+    def jsonrpc(method, params, **kwargs):  # pylint: disable=unused-argument
+        assert method == 'Playlist.Remove' and params['playlistid'] == 1
+        playlist.pop(params['position'])
+
+    monkeypatch.setattr(api.Api, 'get_playlistid', staticmethod(lambda: 1))
+    monkeypatch.setattr(api, 'PlayList', lambda playlistid: Stub(getposition=lambda: position, size=lambda: len(playlist)))
+    monkeypatch.setattr(api, 'jsonrpc', jsonrpc)
+    assert api.Api.dequeue_next_item() is False
+    assert playlist == left

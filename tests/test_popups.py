@@ -312,3 +312,13 @@ def test_long_countdown_shows_minutes_and_a_moving_ring(page):
     assert (page.properties['remaining'], page.properties['remaining_time'], page.properties['remaining_icon']) == ('89', '1:29', '15')
     page.update_progress_control(remaining=-1)
     assert (page.properties['remaining'], page.properties['remaining_icon']) == ('00', '00')
+
+
+@pytest.mark.parametrize('rating,expected', [
+    (8.26, '8.3'), ('8.26', '8.3'), (0, '0.0'), (None, ''), ('', ''), ('N/A', ''), ({'imdb': 8}, ''),
+])
+def test_rating_that_is_not_a_number_does_not_empty_the_popup(page, rating, expected):
+    page.set_item({'title': 'Pilot', 'rating': rating})
+    page.set_info()
+    assert page.properties['rating'] == expected
+    assert page.properties['title'] == 'Pilot'

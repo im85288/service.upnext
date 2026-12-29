@@ -2,6 +2,8 @@
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 """Handing over from one episode to the next (issue #352)"""
 
+import pytest
+import api
 import monitor
 from test_playbackmanager import Stub
 
@@ -16,8 +18,13 @@ class FakeApi:
         self.data = dict(data or {})
         self.encoding = 'base64'
 
-    def notification_time(self, total_time=None):  # pylint: disable=unused-argument
+    is_before_popup = api.Api.is_before_popup
+
+    def notification_time(self, total_time=None, data=None):  # pylint: disable=unused-argument
         return 70
+
+    def reset_addon_data(self):
+        self.data = {}
 
     def has_addon_data(self):
         return self.data
@@ -27,12 +34,12 @@ class FakeApi:
         self.encoding = encoding
 
 
-def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None):
+def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, back=False, settled=True):
     """Run the service loop over (file, total time, play time) ticks.
 
     events maps a tick number to a function called with the monitor before that tick, e.g. to
-    re-enable tracking or to deliver upnext_data. Returns the monitor; its popups attribute lists
-    (file, play time) for every popup that was actually shown."""
+    re-enable tracking or to deliver upnext_data. With back, the viewer closes every popup with Back. Returns the
+    monitor; its popups attribute lists (file, play time) for every popup that was actually shown."""
     events = events or {}
     position = {'tick': -1}
 
@@ -74,13 +81,17 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None):
         def reset_queue(self):
             pass
 
+        def check_started_video(self):
+            return settled
+
     class Monitor(monitor.UpNextMonitor):
         def __init__(self):  # pylint: disable=super-init-not-called
             self.player = Player()
             self.api = FakeApi(addon_data)
-            self.playback_manager = Stub(launch_up_next=self.launch_up_next, popup_shown=False, check_previous_watched=lambda: None,
+            self.playback_manager = Stub(launch_up_next=self.launch_up_next, popup_shown=False, return_count=None, check_previous_watched=lambda: None,
                                          resume_next_episode=lambda: None, demo=Stub(hide=lambda: None), handle_demo=lambda: None)
-            self.skipper = Stub(update=lambda *args: None, hide=lambda: None, reset=lambda: None)
+            self.skips = []
+            self.skipper = Stub(update=lambda data, play_time: self.skips.append(play_time), hide=lambda: None, reset=lambda: None)
             self._sleep_state = None
             self._wake_retries = 0
             self._playback_state = None
@@ -94,7 +105,11 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None):
             self.playback_manager.popup_shown = shown
             if shown:
                 self.popups.append((current()[0], current()[2]))
-                self.api.data = {}
+                if back:
+                    self.playback_manager.return_count = self.player.state.played_in_a_row
+                    self.player.state.played_in_a_row += 1
+                else:
+                    self.api.data = {}
             return False
 
         def abortRequested(self):  # pylint: disable=invalid-name
@@ -202,3 +217,59 @@ def test_addon_data_for_another_file_keeps_the_handled_mark(monkeypatch):
     instance.player.last_file = EPISODE_2  # a different file is now marked handled
     send_addon_data(instance)
     assert instance.player.get_last_file() == EPISODE_2
+
+
+BACK_THEN_REWIND = [(EPISODE_1, 1800.0, 1750.0), (EPISODE_1, 1800.0, 1760.0), (EPISODE_1, 1800.0, 600.0),
+                    (EPISODE_1, 1800.0, 1750.0)]
+
+
+@pytest.mark.parametrize('addon_data,library', [(NEXT_DATA, False), (None, True)])
+def test_popup_closed_with_back_returns_after_rewinding(monkeypatch, addon_data, library):
+    instance = run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=addon_data, library=library, back=True)
+    assert instance.popups == [(EPISODE_1, 1750.0)] * 2
+
+
+def test_popup_closed_with_a_button_does_not_return(monkeypatch):
+    instance = run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=NEXT_DATA)
+    assert instance.popups == [(EPISODE_1, 1750.0)]
+
+
+def test_returning_popup_keeps_the_episodes_in_a_row(monkeypatch):
+    # One episode must not count twice towards the "Are you still watching?" limit
+    counts = []
+    events = {tick: lambda instance: counts.append(instance.player.state.played_in_a_row) for tick in (0, 1, 3)}
+    run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=NEXT_DATA, back=True, events=events)
+    assert counts == [1, 2, 1]
+
+
+@pytest.mark.parametrize('position', [1735.0, 1727.0])  # after the popup's time, and just before it
+def test_popup_does_not_return_without_going_back_far_enough(monkeypatch, position):
+    ticks = [(EPISODE_1, 1800.0, 1750.0), (EPISODE_1, 1800.0, position), (EPISODE_1, 1800.0, 1760.0)]
+    instance = run_ticks(monkeypatch, ticks, addon_data=NEXT_DATA, back=True)
+    assert instance.popups == [(EPISODE_1, 1750.0)]
+
+
+def test_kept_addon_data_does_not_reach_another_video(monkeypatch):
+    kept = []
+    events = {1: lambda instance: kept.append(instance.api.data), 3: lambda instance: instance.player.enable_tracking()}
+    ticks = [(EPISODE_1, 1800.0, 1750.0), (EPISODE_1, 1800.0, 1755.0), (EPISODE_2, 1800.0, 5.0), (EPISODE_2, 1800.0, 1750.0),
+             (EPISODE_1, 1800.0, 5.0), (EPISODE_1, 1800.0, 1750.0)]
+    instance = run_ticks(monkeypatch, ticks, addon_data=NEXT_DATA, back=True, events=events)
+    assert kept == [{}]
+    assert instance.popups == [(EPISODE_1, 1750.0)]
+
+
+def test_returning_popup_uses_addon_data_sent_since(monkeypatch):
+    ids = []
+    events = {1: send_addon_data, 3: lambda instance: ids.append(instance.api.data.get('id'))}
+    instance = run_ticks(monkeypatch, BACK_THEN_REWIND, addon_data=NEXT_DATA, back=True, events=events)
+    assert ids == ['plugin.video.example_play_action']  # only the data sent later has one
+    assert instance.popups == [(EPISODE_1, 1750.0)] * 2
+
+
+@pytest.mark.parametrize('settled,popups', [(False, []), (True, [(EPISODE_1, 1750.0)])])
+def test_skip_button_works_before_the_popup_may_open(monkeypatch, settled, popups):
+    # A recap can start at 0:00. The popup waits until Kodi surely reports the new video's own times
+    instance = run_ticks(monkeypatch, [(EPISODE_1, 1800.0, 1750.0)], addon_data=NEXT_DATA, settled=settled)
+    assert instance.skips == [1750.0]
+    assert instance.popups == popups

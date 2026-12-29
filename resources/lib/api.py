@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
-from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC
+from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC, PlayList
 from utils import (binge_mode, episode_summary, event, get_int, get_setting_bool, get_setting_int, jsonrpc, localize,
                    log as ulog, wait_for_abort)
 
 
 # Binge mode moves on this many seconds into the end credits when the setting is 0
 BINGE_CREDITS_DELAY = 10
+
+# How far before the popup's time a rewound video must be for the popup to close and return later (seconds)
+REWIND_MARGIN = 5
 
 # Episode details shown in the popup
 EPISODE_PROPERTIES = ['art', 'dateadded', 'episode', 'file', 'firstaired', 'lastplayed',
@@ -34,6 +37,14 @@ def credits_autoplay_deadline(data, play_time, total_time):
     # An earlier notification_time may show the prompt before the credits.
     # A late prompt still gives the viewer the full configured response time.
     return min(total_time, max(play_time, offset) + delay)
+
+
+def seconds(value):
+    """Return a time an add-on sent in whole seconds, or None when it isn't a number"""
+    try:
+        return int(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return None
 
 
 def is_later_season(current, upcoming):
@@ -163,6 +174,9 @@ class Api:
 
     def addon_data_received(self, data, encoding='base64'):
         self.log('Received add-on data with %s' % ', '.join(sorted(data)), 2)
+        for key in ('notification_time', 'notification_offset'):
+            if data.get(key) and seconds(data.get(key)) is None:
+                self.log('Ignoring the add-on\'s %s, as it is not a number of seconds' % key, 1)
         self.data = data
         self.encoding = encoding
 
@@ -236,15 +250,15 @@ class Api:
 
     @staticmethod
     def dequeue_next_item():
-        """Remove unplayed next item from video playlist"""
-        jsonrpc(
-            method='Playlist.Remove',
-            id=0,
-            params={
-                'playlistid': Api.get_playlistid(),
-                'position': 1
-            }
-        )
+        """Remove the next item Up Next queued from the video playlist, where other items can come before it"""
+        playlistid = Api.get_playlistid()
+        playlist = PlayList(playlistid)
+        position = playlist.getposition()
+        # Kodi plays the item after the playing one. A video that doesn't play from the playlist has no
+        # position in it: there the queued item is the last one
+        position = position + 1 if position >= 0 else playlist.size() - 1
+        if position >= 0:
+            jsonrpc(method='Playlist.Remove', id=0, params={'playlistid': playlistid, 'position': position})
         return False
 
     @staticmethod
@@ -279,14 +293,22 @@ class Api:
         self.log('handle_addon_lookup_of_current episode returning %s' % episode_summary(self.data.get('current_episode')), 2)
         return self.data.get('current_episode')
 
-    def notification_time(self, total_time=None):
+    def is_before_popup(self, play_time, total_time, data=None):
+        """Whether a rewound video is back before the time its popup opens"""
+        return total_time - play_time > self.notification_time(total_time=total_time, data=data) + REWIND_MARGIN
+
+    def notification_time(self, total_time=None, data=None):
+        """Return how long before the end the popup opens, with the playing video's add-on data or the given data"""
+        data = self.data if data is None else data
         # Alway use metadata, when available
-        if self.data.get('notification_time'):
-            return int(self.data.get('notification_time'))
+        notification_time = seconds(data.get('notification_time'))
+        if notification_time:
+            return notification_time
 
         # Some consumers send the offset when the credits start (e.g. Netflix)
-        if total_time and self.data.get('notification_offset'):
-            return total_time - int(self.data.get('notification_offset'))
+        notification_offset = seconds(data.get('notification_offset'))
+        if total_time and notification_offset:
+            return total_time - notification_offset
 
         # Use a customized notification time, when configured
         if total_time and get_setting_bool('customAutoPlayTime'):

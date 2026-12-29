@@ -20,6 +20,7 @@ class UpNextMonitor(Monitor):
     _timing = None  # (file, total time, play time) last seen while tracking
     _stale_waits = 0
     _handled_without_data = None  # file marked as handled before any add-on data arrived
+    _closed_popup = None  # what a popup that was closed early needs to return after rewinding
 
     def __init__(self):
         """Constructor for Monitor"""
@@ -50,6 +51,8 @@ class UpNextMonitor(Monitor):
             self.restore_after_wake()
             self.playback_manager.check_previous_watched()
             self.playback_manager.resume_next_episode()
+            settled = self.player.check_started_video()
+            self.return_popup_after_rewind()
             if not self.player.is_tracking():
                 self._waiting_for = None
                 self.skipper.reset()
@@ -130,6 +133,9 @@ class UpNextMonitor(Monitor):
             except Exception:  # pylint: disable=broad-exception-caught
                 # A bad skip_segments payload must not stop the service or the popup
                 self.log('Skip button failed:\n%s' % format_exc(), 0)
+            if not settled:
+                # The video only just started: too early to trust its times for the popup
+                continue
             notification_time = self.api.notification_time(total_time=total_time)
             if total_time - play_time > notification_time:
                 # Media hasn't reach notification time yet, waiting a bit longer...
@@ -158,6 +164,7 @@ class UpNextMonitor(Monitor):
             else:
                 self.log('Up Next style autoplay succeeded', 2)
                 self.player.disable_tracking()
+                self.remember_closed_popup(current_file)
             self.remember_playback()
 
         self.log('Service stopped', 0)
@@ -188,6 +195,38 @@ class UpNextMonitor(Monitor):
             self.log('Add-on data arrived after the video was handled without it, checking it again', 2)
             self.player.set_last_file(None)
         self._handled_without_data = None
+
+    def remember_closed_popup(self, filename):
+        """Keep what the popup needs to return, when it was closed with Back or by rewinding the video"""
+        if self.playback_manager.return_count is None:
+            return
+        self._closed_popup = {'filename': filename, 'data': self.api.data, 'encoding': self.api.encoding,
+                              'played_in_a_row': self.playback_manager.return_count}
+        self.api.reset_addon_data()  # it must not apply to another video
+
+    def return_popup_after_rewind(self):
+        """Track a video again when it went back to before its popup, so that the popup returns near the end"""
+        closed = self._closed_popup
+        if not closed:
+            return
+        try:
+            if self.player.getPlayingFile() != closed['filename']:
+                self._closed_popup = None
+                return
+            play_time, total_time = self.player.getTime(), self.player.getTotalTime()
+        except RuntimeError:
+            self._closed_popup = None
+            return
+        new_data = self.api.has_addon_data()  # sent again since the popup closed
+        if not self.api.is_before_popup(play_time, total_time, data=new_data or closed['data']):
+            return
+        self.log('The video went back to before the popup, which returns near the end', 2)
+        self._closed_popup = None
+        if closed['data'] and not new_data:
+            self.api.addon_data_received(closed['data'], encoding=closed['encoding'])
+        self.player.state.played_in_a_row = closed['played_in_a_row']
+        self.player.set_last_file(None)
+        self.player.enable_tracking()
 
     def wait_for_player(self, reason):
         if self._waiting_for != reason:
