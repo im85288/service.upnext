@@ -170,7 +170,7 @@ def test_same_length_file_resumed_further_in_is_accepted_after_waiting(monkeypat
     ticks = [(EPISODE_1, 2679.0, 1000.0), (EPISODE_2, 2679.0, 1500.0)]
     ticks += [(EPISODE_2, 2679.0, 1500.0 + tick) for tick in range(1, monitor.STALE_TIMING_WAIT + 2)]
     ticks += [(EPISODE_2, 2679.0, 2650.0)]
-    instance = run_ticks(monkeypatch, ticks, addon_data=NEXT_DATA)
+    instance = run_ticks(monkeypatch, ticks, library=True)
     assert instance.popups == [(EPISODE_2, 2650.0)]
 
 
@@ -179,7 +179,7 @@ def test_a_new_file_from_the_start_is_not_delayed(monkeypatch):
         (EPISODE_1, 2679.0, 1000.0),
         (EPISODE_2, 2679.0, 0.0),            # same length, but starting from the beginning
         (EPISODE_2, 2679.0, 2650.0),
-    ], addon_data=NEXT_DATA)
+    ], library=True)
     assert instance.popups == [(EPISODE_2, 2650.0)]
 
 
@@ -315,3 +315,24 @@ def test_skip_times_stay_when_the_same_video_plays_on(monkeypatch):
     ticks = [(EPISODE_1, 1500.0, 1.0 + tick) for tick in range(30)]
     instance = run_ticks(monkeypatch, ticks, events={1: sent_by('first')})
     assert instance.skip_ids == [None] + ['plugin.video.first_play_action'] * 29
+
+
+@pytest.mark.parametrize('library,popups', [(False, []), (True, [(EPISODE_2, 1480.0)])])
+def test_popup_does_not_use_the_previous_videos_data(monkeypatch, library, popups):
+    # The add-on sends nothing for its last episode, so the popup would offer that episode while it plays.
+    # A library episode still gets its popup
+    data = []
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(EPISODE_2, 1500.0, 1.0), (EPISODE_2, 1500.0, 1480.0)]
+    events = {0: sent_by('first'), 11: lambda instance: data.append(instance.api.data)}
+    instance = run_ticks(monkeypatch, ticks, library=library, events=events)
+    assert data == [{}]
+    assert instance.popups == popups
+
+
+def test_popup_uses_data_sent_for_the_new_video(monkeypatch):
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(EPISODE_2, 1500.0, 1.0 + tick) for tick in range(9)] + [(EPISODE_2, 1500.0, 1480.0)]
+    ids = []
+    events = {0: sent_by('first'), 12: sent_by('second'), 19: lambda instance: ids.append(instance.api.data['id'])}
+    instance = run_ticks(monkeypatch, ticks, events=events)
+    assert ids == ['plugin.video.second_play_action']
+    assert instance.popups == [(EPISODE_2, 1480.0)]
