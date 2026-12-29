@@ -26,7 +26,6 @@ class UpNextMonitor(Monitor):
     _handled_without_data = None  # file marked as handled before any add-on data arrived
     _last_seen = None  # (file, when it was last seen playing)
     _data_received = 0  # when the add-on data arrived
-    _data_since = 0  # add-on data from before this is for the previous video
     _closed_popup = None  # what a popup that was closed early needs to return after rewinding
 
     def __init__(self):
@@ -137,7 +136,7 @@ class UpNextMonitor(Monitor):
 
             self._waiting_for = None
             try:
-                self.skipper.update(self.skip_data(), play_time)
+                self.skipper.update(self.api.data, play_time)
             except Exception:  # pylint: disable=broad-exception-caught
                 # A bad skip_segments payload must not stop the service or the popup
                 self.log('Skip button failed:\n%s' % format_exc(), 0)
@@ -178,14 +177,12 @@ class UpNextMonitor(Monitor):
         self.log('Service stopped', 0)
 
     def see_playing_file(self, filename):
-        """Notice that a video replaced another, as Kodi sends no stop or end then and the add-on data stays"""
-        if self._last_seen and self._last_seen[0] != filename:
-            self._data_since = self._last_seen[1] - EARLY_DATA
+        """Forget the previous video's add-on data when a video replaced it, as Kodi sends no stop or end then"""
+        if (self._last_seen and self._last_seen[0] != filename and self.api.has_addon_data()
+                and self._data_received < self._last_seen[1] - EARLY_DATA):
+            self.log('Another video plays, forgetting the add-on data of the previous one', 2)
+            self.api.reset_addon_data()
         self._last_seen = (filename, monotonic())
-
-    def skip_data(self):
-        """The add-on data for the Skip button, unless its times are the previous video's"""
-        return self.api.data if self._data_received >= self._data_since else {}
 
     def stale_timing(self, current_file, total_time, play_time):
         """Whether Kodi still reports the previous file's position and duration for a new file.

@@ -45,7 +45,7 @@ def popups(monkeypatch):
         class Monitor(monitor.UpNextMonitor):
             def __init__(self):  # pylint: disable=super-init-not-called
                 self.player = Player()
-                self.api = Stub(data={}, encoding='base64', notification_time=lambda total_time: 30)
+                self.api = Stub(data={}, encoding='base64', has_addon_data=lambda: {}, notification_time=lambda total_time: 30)
                 self.playback_manager = Stub(
                     popup_shown=True, return_count=None, launch_up_next=lambda: shown.append(current()[0]), check_previous_watched=lambda: None,
                     resume_next_episode=lambda: None, demo=Stub(hide=lambda: None))
