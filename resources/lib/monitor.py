@@ -90,6 +90,8 @@ class UpNextMonitor(Monitor):
             try:
                 current_file = self.player.getPlayingFile()
             except RuntimeError:
+                current_file = None
+            if not current_file:  # Kodi names no file for a moment while a video starts
                 self.wait_for_player('player.getPlayingFile()')
                 continue
 
@@ -190,10 +192,12 @@ class UpNextMonitor(Monitor):
             return True
         previous, is_old, decide_at = self._replaced
         if self.api.has_addon_data():
-            if details and any(details[::3]) and details == previous and monotonic() < decide_at:
-                # Kodi can still have the previous video's details
+            has_details = bool(details and any(details[::3]))
+            is_for_previous = not names_video(self.api.data, details) and (is_old or names_video(self.api.data, previous))
+            # Kodi can still have the previous video's details, or none yet
+            if monotonic() < decide_at and (details == previous if has_details else is_for_previous):
                 return False
-            if not names_video(self.api.data, details) and (is_old or names_video(self.api.data, previous)):
+            if is_for_previous:
                 self.log('Another video plays, forgetting the add-on data of the previous one', 2)
                 self.api.reset_addon_data()
         self._replaced = None

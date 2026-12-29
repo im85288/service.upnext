@@ -327,8 +327,8 @@ def test_popup_does_not_use_the_previous_videos_data(monkeypatch, library, popup
     # The add-on sends nothing for its last episode, so the popup would offer that episode while it plays.
     # A library episode still gets its popup
     data = []
-    ticks = [(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(EPISODE_2, 1500.0, 1.0), (EPISODE_2, 1500.0, 1480.0)]
-    events = {0: sent_by('first'), 11: lambda instance: data.append(instance.api.data)}
+    ticks = [(EPISODE_1, 1500.0, 400.0 + tick) for tick in range(10)] + [(EPISODE_2, 1500.0, 1.0 + tick) for tick in range(9)] + [(EPISODE_2, 1500.0, 1480.0)]
+    events = {0: sent_by('first'), 19: lambda instance: data.append(instance.api.data)}
     instance = run_ticks(monkeypatch, ticks, library=library, events=events)
     assert data == [{}]
     assert instance.popups == popups
@@ -376,9 +376,10 @@ def test_data_of_the_previous_video_is_not_used_after_a_quick_switch(monkeypatch
     assert instance.popups == []
 
 
+@pytest.mark.parametrize('at_first', [DETAILS_1, None, ('', -1, -1, '')])  # the previous video's details, or none yet
 @pytest.mark.parametrize('sender,details,used', [('first', DETAILS_1, None), ('second', DETAILS_2, SECOND)])
-def test_data_waits_while_kodi_has_the_previous_videos_details(monkeypatch, sender, details, used):
-    instance = run_ticks(monkeypatch, switch([DETAILS_1] * 3 + [DETAILS_2]), events={10: sent_by(sender, data_for(details))})
+def test_data_waits_until_kodi_has_the_new_videos_details(monkeypatch, sender, details, used, at_first):
+    instance = run_ticks(monkeypatch, switch([at_first] * 3 + [DETAILS_2]), events={10: sent_by(sender, data_for(details))})
     assert instance.skip_ids[20:] == [None] * 3 + [used] * 9
 
 
@@ -393,6 +394,15 @@ def test_popup_waits_until_it_is_clear_which_video_the_data_is_for(monkeypatch):
 def test_when_the_data_arrived_decides_without_matching_details(monkeypatch, details, sent, used):
     instance = run_ticks(monkeypatch, switch([details]), events={sent: sent_by('second', data_for(DETAILS_2))})
     assert instance.skip_ids[20:] == [used] * 12
+
+
+def test_a_moment_without_a_playing_file_is_not_another_video(monkeypatch):
+    # The data for episode 1 is only 2 s old: its details are what tells that it isn't for episode 2
+    ticks = switch([DETAILS_2]) + [(EPISODE_2, 1500.0, 1480.0, DETAILS_2)]
+    ticks.insert(20, ('', 0, 0, ('', -1, -1, '')))
+    instance = run_ticks(monkeypatch, ticks, events={18: sent_by('first', data_for(DETAILS_1))})
+    assert instance.skip_ids[18:] == [FIRST] * 2 + [None] * 13
+    assert instance.popups == []
 
 
 def test_the_wait_for_new_details_ends(monkeypatch):
