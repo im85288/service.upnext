@@ -1,21 +1,28 @@
 name: Kodi
+# Once per pull request, and once more on master after the merge
 on:
-- pull_request
-- push
+  pull_request:
+  push:
+    branches: [master]
+# A new push to a pull request replaces the checks still running for the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   tests:
     name: Addon checker
     runs-on: ubuntu-latest
+    timeout-minutes: 6  # normally under 1; Kodi's add-on lists alone may take 2
     strategy:
       fail-fast: false
       matrix:
         kodi-branch: [matrix]
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         path: ${{ github.repository }}
     - name: Set up Python 3.12
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
     - name: Install dependencies
@@ -24,12 +31,21 @@ jobs:
         python -m pip install --upgrade pip packaging
         pip install kodi-addon-checker
     - name: Remove unwanted files
-      run: awk '/export-ignore/ { print $1 }' .gitattributes | xargs rm -rf --
+      run: |
+        cp .github/addon_check.py "$GITHUB_WORKSPACE"
+        awk '/export-ignore/ { print $1 }' .gitattributes | xargs rm -rf --
       working-directory: ${{ github.repository }}
     - name: Check as a newer version than the published release
       run: |
         version=$(xmlstarlet sel -t -v 'string(/addon/@version)' addon.xml)
         xmlstarlet ed -L -u '/addon/@version' -v "${version}+matrix.99" addon.xml
       working-directory: ${{ github.repository }}
+    - name: Kodi's add-on lists as last fetched
+      # For when none of Kodi's mirrors answers (addon_check.py)
+      uses: actions/cache@v6
+      with:
+        path: kodi-lists
+        key: kodi-lists-${{ matrix.kodi-branch }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: kodi-lists-
     - name: Run kodi-addon-checker
-      run: kodi-addon-checker --branch=${{ matrix.kodi-branch }} ${{ github.repository }}/
+      run: python addon_check.py ${{ matrix.kodi-branch }} ${{ github.repository }}/
