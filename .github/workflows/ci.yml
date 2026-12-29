@@ -1,7 +1,13 @@
 name: CI
+# Once per pull request, and once more on master after the merge
 on:
-- pull_request
-- push
+  pull_request:
+  push:
+    branches: [master]
+# A new push to a pull request replaces the checks still running for the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   tests:
     name: Add-on testing
@@ -17,11 +23,12 @@ jobs:
         python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14]
     steps:
     - name: Check out ${{ github.sha }} from repository ${{ github.repository }}
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
+        cache: pip
     - name: Install dependencies
       run: |
         sudo apt-get install gettext
