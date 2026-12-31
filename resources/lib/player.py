@@ -45,8 +45,20 @@ class UpNextPlayer(Player):
     def enable_tracking(self):
         self.state.track = True
 
+    def playing_file(self):
+        """Return the playing file, or None when nothing plays or Kodi doesn't name the file yet"""
+        # Kodi logs an error each time it is asked for the file while nothing plays
+        if not self.isPlaying():
+            return None
+        try:
+            return self.getPlayingFile() or None
+        except RuntimeError:
+            return None  # playback ended between the two calls
+
     def video_details(self):
         """Return the playing video's show, season, episode and title as Kodi knows them, or None"""
+        if not self.isPlayingVideo():  # Kodi logs an error when asked for a video's details without one
+            return None
         try:
             tag = self.getVideoInfoTag()
             return tag.getTVShowTitle(), tag.getSeason(), tag.getEpisode(), tag.getTitle()

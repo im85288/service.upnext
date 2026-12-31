@@ -8,7 +8,7 @@ import monitor
 import playbackmanager
 import utils
 from playitem import PlayItem
-from test_playbackmanager import Stub
+from test_playbackmanager import PlayerStub, Stub
 
 SECRET = 'hunter2'
 FILE = 'smb://viewer:%s@nas.example/Show/episode.mkv' % SECRET
@@ -96,7 +96,7 @@ def test_next_episode(monkeypatch, logged):
 
     manager = object.__new__(playbackmanager.PlaybackManager)
     manager.__dict__ = {
-        'play_item': Stub(get_next=lambda: (EPISODE, 'library')), 'player': Stub(getPlayingFile=no_playback),
+        'play_item': Stub(get_next=lambda: (EPISODE, 'library')), 'player': PlayerStub(getPlayingFile=no_playback),
         'state': Stub(playing_next=False),
     }
     monkeypatch.setattr(playbackmanager, 'get_setting_bool', lambda name: False)
@@ -112,7 +112,7 @@ def make_monitor(**values):
 
 def test_late_addon_data(logged):
     files = []
-    service = make_monitor(_handled_without_data=FILE, player=Stub(
+    service = make_monitor(_handled_without_data=FILE, player=PlayerStub(
         getPlayingFile=lambda: FILE, get_last_file=lambda: FILE, set_last_file=files.append))
     service.forget_file_handled_without_data()
     assert files == [None]

@@ -9,7 +9,7 @@ import movieset
 import playbackmanager
 import player
 import upnext
-from test_playbackmanager import Stub
+from test_playbackmanager import PlayerStub, Stub
 
 
 def movie(movieid, year, premiered='', playcount=0, setid=5, **details):
@@ -153,8 +153,8 @@ def run(monkeypatch, library):
         class Manager(playbackmanager.PlaybackManager):
             def __init__(self):  # pylint: disable=super-init-not-called
                 self.state = state
-                self.player = Stub(getPlayingFile=playing_file, getTime=lambda: clock.time, getTotalTime=lambda: 110.0,
-                                   isPlaying=lambda: True, stop=lambda: events.append('stop'))
+                self.player = PlayerStub(getPlayingFile=playing_file, getTime=lambda: clock.time, getTotalTime=lambda: 110.0,
+                                         isPlaying=lambda: True, stop=lambda: events.append('stop'))
                 item = playing or {'type': 'movie', 'id': 1}
                 self.api = Stub(has_addon_data=lambda: data or {}, get_now_playing=lambda: {'result': {'item': item}},
                                 reset_addon_data=lambda: events.append('reset'),

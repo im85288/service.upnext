@@ -28,6 +28,11 @@ def popups(monkeypatch):
                                   played_in_a_row=1, current_tv_show_id=None, check_video_at=None)
                 self.api = Stub(has_addon_data=lambda: {}, reset_addon_data=lambda: None)
 
+            def isPlaying(self):  # pylint: disable=invalid-name
+                return current()[0] is not None
+
+            isPlayingVideo = isPlaying
+
             def getPlayingFile(self):  # pylint: disable=invalid-name
                 if current()[0] is None:
                     raise RuntimeError('Kodi is not playing any media file')

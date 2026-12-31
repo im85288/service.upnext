@@ -116,18 +116,14 @@ class PlaybackManager:
             self._nothing_plays_next()
             return False
         self.log('episode details %s' % episode_summary(episode), 2)
-        try:
-            playing_file = self.player.getPlayingFile()
-        except RuntimeError:
+        playing_file = self.player.playing_file()
+        if not playing_file:
             self.log('No active playback for the next-episode popup', 2)
             return False
         played_in_a_row = self.state.played_in_a_row
         play_next, keep_playing = self.launch_popup(episode, source)
         if not play_next:
-            try:
-                current_file = self.player.getPlayingFile()
-            except RuntimeError:
-                current_file = None
+            current_file = self.player.playing_file()
             if current_file != playing_file:
                 self.log('Playback changed while the popup was open; skipping stale cleanup', 2)
                 # Another file is playing now, its tracking must stay enabled
@@ -169,7 +165,7 @@ class PlaybackManager:
         with Back, this movie plays to its end. Returns True if other playback replaced it meanwhile"""
         # Nothing is queued, as Kodi would play it by itself at the end. The episode states (IDs, episodes in
         # a row, watched signal) and the play mode, Binge mode and credits delay don't apply to movies.
-        playing_file = self._playing_file()
+        playing_file = self.player.playing_file()
         if playing_file is None:
             return False
         page = UpNext(popup_windows(get_setting_int('simpleMode'))[0], addon_path(), 'default', '1080i')
@@ -180,7 +176,7 @@ class PlaybackManager:
             clear_property('service.upnext.dialog')
         if getattr(self, '_kodi_stopping', False):
             return False
-        current_file = self._playing_file()
+        current_file = self.player.playing_file()
         if current_file not in (None, playing_file):
             self.log('Playback changed while the movie popup was open', 2)
             return True
@@ -193,12 +189,6 @@ class PlaybackManager:
         elif current_file and page.is_cancel() and not page.is_dismissed() and get_setting_bool('stopAfterClose'):
             self.player.stop()
         return False
-
-    def _playing_file(self):
-        try:
-            return self.player.getPlayingFile()
-        except RuntimeError:
-            return None
 
     def _wait_for_movie_choice(self, movie, page, playing_file):
         """Show the movie popup until the viewer answers or the playing movie ends"""
@@ -496,10 +486,10 @@ class PlaybackManager:
 
     def _playback_position(self, playing_file):
         """Return (play_time, total_time) while the popup's own file is playing, otherwise None"""
+        # Times and the credits deadline only apply to the file the popup was opened for
+        if self.player.playing_file() != playing_file:
+            return None
         try:
-            # Times and the credits deadline only apply to the file the popup was opened for
-            if self.player.getPlayingFile() != playing_file:
-                return None
             return self.player.getTime(), self.player.getTotalTime()
         except RuntimeError:
             return None
@@ -529,10 +519,7 @@ class PlaybackManager:
         if source != 'library' or get_int(episodeid, default=0) < 1 or not get_setting_bool('markWatchedEarly', default=True):
             return
         watched = get_watched_state(episodeid)
-        try:
-            playing_file = self.player.getPlayingFile()
-        except RuntimeError:
-            playing_file = None
+        playing_file = self.player.playing_file()
         if watched is not None and playing_file:
             self._watched_checks.append({'episodeid': episodeid, 'playcount': watched[0], 'file': playing_file,
                                          'next': next_episodeid, 'started': monotonic(), 'switched': None})
@@ -546,10 +533,7 @@ class PlaybackManager:
         if not self._watched_checks:
             return
         now = monotonic()
-        try:
-            playing_file = self.player.getPlayingFile()
-        except RuntimeError:
-            playing_file = None
+        playing_file = self.player.playing_file()
         for check in list(self._watched_checks):
             if check['switched'] is None:
                 playing = playing_episode_id() if playing_file and playing_file != check['file'] else None
