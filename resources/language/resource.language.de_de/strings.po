@@ -195,7 +195,7 @@ msgstr "Anzahl der Episoden bevor der \"Noch da?\" Dialog eingeblendet wird"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Restlaufzeit bevor Benachrichtigung eingeblendet wird (Sekunden)"
+msgstr "Countdown-Länge"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -308,10 +308,6 @@ msgstr "Up Next deaktivieren"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Loglevel"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Entwickler"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

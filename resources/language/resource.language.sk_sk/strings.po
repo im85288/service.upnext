@@ -194,7 +194,7 @@ msgstr "Počet dielov pred otázkou \"Ste stále tam?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Trvanie v sekundách pred zobrazením upozornenia"
+msgstr "Dĺžka odpočítavania"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Vypnúť Ďalšie v poradí"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Hĺbka záznamov"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Vývojár"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

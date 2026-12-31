@@ -193,7 +193,7 @@ msgstr "Liczba odcinków przed \"Wciąż jesteś?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Czas powiadomienia przed końcem (sekundy)"
+msgstr "Długość odliczania"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -306,10 +306,6 @@ msgstr "Wyłącz Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Poziom logów"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Deweloper"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

@@ -42,6 +42,24 @@ def test_labels_stay_short():
     assert not long_labels
 
 
+@pytest.mark.parametrize('path', glob.glob('resources/language/*/strings.po'))
+def test_category_names_fit_their_button(path):
+    names = {entry.msgctxt: entry.msgstr or entry.msgid for entry in polib.pofile(path)}
+    categories = [names['#' + category.get('label')] for category in ROOT.iter('category')]
+    assert len(categories) <= 6  # what fits on a page in Kodi's own skin
+    assert not [name for name in categories if len(name) > 26]
+
+
+@pytest.mark.parametrize('category', ROOT.findall('.//category'), ids=lambda category: category.get('id'))
+def test_a_category_fits_on_one_page(category):
+    # The Skip settings were hard to find on row 24 of a category. The expert category only has test buttons below
+    defaults = {setting.get('id'): setting.findtext('default') for setting in SETTINGS}
+    rows = [setting.get('id') for setting in category.iter('setting') if category.get('id') != 'expert' and all(
+        defaults[dependency.get('setting')] == dependency.text for dependency in setting.iter('dependency')
+        if dependency.get('type') == 'visible')]
+    assert len(rows) <= 10  # rows on a page in Kodi's own skin
+
+
 def test_dependencies_and_parents_name_real_settings():
     for setting in SETTINGS:
         assert setting.get('parent') in (None, *IDS)

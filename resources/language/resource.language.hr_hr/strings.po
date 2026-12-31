@@ -194,7 +194,7 @@ msgstr "Broj epizoda prije \"Jeste li još tu?\" upita"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Trajanje u sekundama za prikaz obavijesti"
+msgstr "Duljina odbrojavanja"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Onemogući 'Up Next'"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Razina logiranja"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Razvojne"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

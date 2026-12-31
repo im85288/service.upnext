@@ -194,7 +194,7 @@ msgstr "Episodios antes de la consulta \"¿Todavía estás ahí?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Duración en segundos para que se muestre la notificación"
+msgstr "Cuenta atrás"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Deshabilitar Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Nivel de registro"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Desarrollador"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

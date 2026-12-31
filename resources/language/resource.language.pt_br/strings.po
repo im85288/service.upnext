@@ -194,7 +194,7 @@ msgstr "Número de episódios antes da consulta \"Ainda aí?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Duração em segundos para a notificação ser mostrada"
+msgstr "Contagem regressiva"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -282,7 +282,7 @@ msgstr "Pula aberturas e recapitulações, reproduz o próximo episódio e avan�
 
 msgctxt "#30653"
 msgid "Are you still watching?"
-msgstr "Você ainda está assistindo?"
+msgstr "Ainda está assistindo?"
 
 msgctxt "#30655"
 msgid "Offer the next movie in a set"
@@ -307,10 +307,6 @@ msgstr "Desativar Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Nível do log"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Desenvolvedor"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

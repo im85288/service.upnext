@@ -308,10 +308,6 @@ msgctxt "#30705"
 msgid "Log level"
 msgstr "로그레벨"
 
-msgctxt "#30800"
-msgid "Developer"
-msgstr "개발자모드"
-
 msgctxt "#30801"
 msgid "Test how the user interface looks"
 msgstr "어떤 알림창을 테스트하시렵니까?"
