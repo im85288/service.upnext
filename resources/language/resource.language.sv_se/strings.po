@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Avsnitten hoppar automatiskt till slutet.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Hoppar över introt"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Hoppar över återblicken"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Spela alltid detta intro"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Inga serier än. Tryck på Tillbaka vid meddelandet innan ett intro hoppas över och sedan OK på ”Spela alltid detta intro”."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "Markerad ”Stäng” räknas som nedtryckt"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Stanna i slutet av en säsong"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Visa ett meddelande före överhoppning"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Spela säsongens första intro"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Serier som behåller sitt intro…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Om ”Stäng” är markerat när nedräkningen är slut räknas det som
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Erbjud eller spela inte nästa avsnitt när det inleder en ny säsong, inte ens i maratonläge. Gäller inte spellistor, eftersom Kodi själv spelar deras nästa objekt."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Ett kort meddelande visas 3 sekunder före en automatisk överhoppning. OK hoppar över direkt, Tillbaka avbryter och erbjuder sedan att alltid spela introt för den serien."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Visa knappen för att hoppa över under introt till säsongens första avsnitt, och hoppa sedan över introt automatiskt."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Avmarkera en serie för att hoppa över dess intro igen. Introna till dessa serier spelas även i maratonläget."

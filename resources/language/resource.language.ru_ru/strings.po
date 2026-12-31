@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Серии автоматически переходят на конец.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Пропуск заставки"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Пропуск пересказа"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Всегда показывать заставку"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Сериалов пока нет. Нажмите «Назад» при уведомлении перед пропуском заставки, а затем OK на «Всегда показывать заставку»."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "Выделенная кнопка «Закрыть» считается 
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Останавливаться в конце сезона"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Уведомлять перед пропуском"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Показывать первую заставку сезона"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Сериалы, где заставка остаётся…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Если в конце обратного отсчёта выделен�
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Не предлагать и не включать следующую серию, если с неё начинается новый сезон, даже в режиме марафона. Не относится к плейлистам, так как их следующий элемент Kodi включает сам."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "За 3 секунды до автоматического пропуска появляется короткое уведомление. OK пропускает сразу, «Назад» отменяет пропуск и затем предлагает всегда показывать заставку этого сериала."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Показывать кнопку пропуска во время заставки первой серии сезона, а затем пропускать заставку автоматически."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Снимите отметку с сериала, чтобы его заставка снова пропускалась. Заставки этих сериалов показываются и в режиме марафона."

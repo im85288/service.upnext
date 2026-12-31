@@ -489,5 +489,5 @@ msgid "Show the Skip button for the intro of the first episode of a season, and 
 msgstr ""
 
 msgctxt "#30929"
-msgid "Choose which shows have their intro skipped again. Their intros are also played in Binge mode."
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
 msgstr ""

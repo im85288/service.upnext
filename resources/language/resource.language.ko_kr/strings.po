@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]자동으로 마지막으로 갑니다.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "인트로를 건너뜁니다"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "지난 줄거리를 건너뜁니다"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "이 인트로 항상 재생"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "아직 프로그램이 없습니다. 인트로를 건너뛰기 전에 나오는 알림에서 뒤로를 누른 다음 ‘이 인트로 항상 재생’에서 OK를 누르세요."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "선택된 \"그만\"을 누른 것으로 처리"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "시즌이 끝나면 멈추기"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "건너뛰기 전에 알림 표시"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "시즌의 첫 인트로 재생"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "인트로를 유지할 프로그램…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "카운트다운이 끝날 때 \"그만\"이 선택되어 있으면 다�
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "다음 에피소드가 새 시즌의 시작이면 몰아보기 모드에서도 제안하거나 재생하지 않습니다. 재생 목록에는 적용되지 않습니다. 다음 항목을 Kodi가 직접 재생하기 때문입니다."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "자동으로 건너뛰기 3초 전에 짧은 알림이 표시됩니다. OK는 바로 건너뛰고, 뒤로는 취소한 다음 그 프로그램의 인트로를 항상 재생할지 묻습니다."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "시즌 첫 에피소드의 인트로에서는 건너뛰기 버튼을 표시하고, 그 이후에는 인트로를 자동으로 건너뜁니다."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "프로그램의 선택을 해제하면 인트로를 다시 건너뜁니다. 이 프로그램들의 인트로는 몰아보기 모드에서도 재생됩니다."

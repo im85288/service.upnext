@@ -148,6 +148,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Les épisodes passent automatiquement à la fin.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Passage de l’intro"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Passage du récap"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Toujours lire cette intro"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Aucune série pour l’instant. Appuyez sur Retour pendant l’avis affiché avant de passer une intro, puis sur OK sur « Toujours lire cette intro »."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -297,6 +313,18 @@ msgstr "« Fermer » en surbrillance compte comme pressé"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "S’arrêter à la fin d’une saison"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Afficher un avis avant de passer"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Lire la première intro d’une saison"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Séries qui gardent leur intro…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -453,3 +481,15 @@ msgstr "Si Fermer est en surbrillance à la fin du compte à rebours, le consid�
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Ne pas proposer ni lire l’épisode suivant s’il commence une nouvelle saison, même en mode sans modération. Ne s’applique pas aux listes de lecture, car Kodi lit lui-même leur élément suivant."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Un court avis s’affiche 3 secondes avant un passage automatique. OK passe tout de suite, Retour annule puis propose de toujours lire l’intro de cette série."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Affiche le bouton Passer pendant l’intro du premier épisode d’une saison, puis passe l’intro automatiquement pour les suivants."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Décochez une série pour que son intro soit de nouveau passée. Les intros de ces séries sont aussi lues en mode sans modération."

@@ -147,6 +147,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Episoadele se derulează automat către sfârșit.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Se omite introducerea"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Se omite rezumatul"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Redă mereu introducerea"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Niciun serial încă. Apăsați Înapoi la avizul dinaintea omiterii unei introduceri, apoi OK pe „Redă mereu introducerea”."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -296,6 +312,18 @@ msgstr "Butonul „Închide” evidențiat contează ca apăsat"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Oprește la sfârșitul unui sezon"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Arată un aviz înainte de omitere"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Redă prima introducere a sezonului"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Seriale care își păstrează introducerea…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -452,3 +480,15 @@ msgstr "Dacă „Închide” este evidențiat când se termină numărătoarea i
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Nu oferi și nu reda următorul episod când începe un sezon nou, nici măcar în modul maraton. Nu se aplică listelor de redare, deoarece Kodi redă singur următorul lor element."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Un scurt aviz apare cu 3 secunde înainte de o omitere automată. OK omite imediat, Înapoi anulează și apoi oferă opțiunea de a reda mereu introducerea acelui serial."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Arată butonul pentru omitere în timpul introducerii primului episod dintr-un sezon, apoi omite introducerea automat."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Debifați un serial pentru ca introducerea lui să fie omisă din nou. Introducerile acestor seriale sunt redate și în modul maraton."

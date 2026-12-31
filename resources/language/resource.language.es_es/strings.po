@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Los episodios saltan automáticamente al final.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Saltando la intro"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Saltando el resumen"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Ver siempre esta intro"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Todavía no hay series. Pulsa Atrás en el aviso que aparece antes de saltar una intro y luego OK en «Ver siempre esta intro»."
+
 
 # ## SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "«Cerrar» resaltado cuenta como pulsado"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Detenerse al final de una temporada"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Mostrar un aviso antes de saltar"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Ver la primera intro de la temporada"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Series que conservan su intro…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Si «Cerrar» está resaltado cuando termina la cuenta atrás, se consid
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "No ofrecer ni reproducir el siguiente episodio cuando inicia una nueva temporada, ni siquiera en el modo maratón. No se aplica a las listas de reproducción, ya que Kodi reproduce por sí mismo su siguiente elemento."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Un breve aviso aparece 3 segundos antes de un salto automático. OK salta al momento; Atrás lo cancela y después ofrece ver siempre la intro de esa serie."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "En el primer episodio de una temporada, mostrar el botón para saltar durante la intro; después, saltarla automáticamente."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Desmarca una serie para que su intro se vuelva a saltar. Las intros de estas series también se ven en el modo maratón."

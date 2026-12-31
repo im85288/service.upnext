@@ -145,6 +145,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Afleveringen springen automatisch naar het einde.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Intro wordt overgeslagen"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Terugblik wordt overgeslagen"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Deze intro altijd afspelen"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Nog geen series. Druk op Terug bij de melding voordat een intro wordt overgeslagen en daarna op OK bij 'Deze intro altijd afspelen'."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -294,6 +310,18 @@ msgstr "Gemarkeerd 'Sluiten' telt als ingedrukt"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Stoppen aan het einde van een seizoen"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Melding tonen voor het overslaan"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Eerste intro van een seizoen afspelen"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Series die hun intro houden…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -450,3 +478,15 @@ msgstr "Als 'Sluiten' gemarkeerd is wanneer het aftellen klaar is, telt dat als 
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "De volgende aflevering niet aanbieden of afspelen als die een nieuw seizoen begint, ook niet in de bingemodus. Geldt niet voor afspeellijsten, omdat Kodi het volgende item daarvan zelf afspeelt."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Een korte melding verschijnt 3 seconden voor het automatisch overslaan. OK slaat meteen over, Terug annuleert en biedt daarna aan de intro van die serie altijd af te spelen."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Bij de eerste aflevering van een seizoen de knop Overslaan tonen tijdens de intro, en de intro daarna automatisch overslaan."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Vink een serie uit om de intro weer over te slaan. De intro's van deze series worden ook in de bingemodus afgespeeld."

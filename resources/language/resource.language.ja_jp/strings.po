@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]自動で最後へスキップします。[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "イントロをスキップします"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "あらすじをスキップします"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "このイントロは常に再生"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "まだ番組はありません。イントロをスキップする前の通知で「戻る」を押し、続けて「このイントロは常に再生」でOKを押してください。"
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "選択中の「もう良い」を押したとみなす"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "シーズンの終わりで止める"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "スキップの前に通知を表示"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "シーズン最初のイントロを再生"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "イントロを再生する番組…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "カウントダウンが終わったときに「もう良い」が選択
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "次のエピソードから新しいシーズンが始まる場合は、一気見モードでも提案も再生もしません。プレイリストは次の項目をKodiが自動で再生するため、対象外です。"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "自動スキップの3秒前に短い通知が表示されます。OKですぐにスキップ、「戻る」で取り消し、その後その番組のイントロを常に再生するか選べます。"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "シーズン最初のエピソードではイントロの間スキップボタンを表示し、それ以降は自動でスキップします。"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "番組のチェックを外すと、イントロが再びスキップされます。これらの番組のイントロは一気見モードでも再生されます。"

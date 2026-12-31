@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Epizódy sa automaticky presunú na koniec.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Preskakuje sa úvod"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Preskakuje sa zhrnutie"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Vždy prehrať tento úvod"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Zatiaľ žiadne seriály. Pri upozornení pred preskočením úvodu stlačte Späť a potom OK na „Vždy prehrať tento úvod“."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "Zvýraznené „Zavrieť“ sa počíta ako stlačené"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Zastaviť na konci série"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Pred preskočením zobraziť upozornenie"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Prehrať prvý úvod každej série"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Seriály, ktorých úvod sa prehráva…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Ak je na konci odpočítavania zvýraznené „Zavrieť“, počíta sa 
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Neponúkať ani neprehrávať ďalšiu epizódu, keď ňou začína nová séria, ani v maratónskom režime. Netýka sa playlistov, pretože ich ďalšiu položku prehráva Kodi samo."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "3 sekundy pred automatickým preskočením sa zobrazí krátke upozornenie. OK preskočí hneď, Späť preskočenie zruší a potom ponúkne, že sa úvod tohto seriálu bude vždy prehrávať."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Pri prvej epizóde série zobraziť počas úvodu tlačidlo na preskočenie a potom úvod preskakovať automaticky."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Zrušte označenie seriálu, aby sa jeho úvod znova preskakoval. Úvody týchto seriálov sa prehrávajú aj v maratónskom režime."
