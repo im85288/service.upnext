@@ -53,6 +53,13 @@ def test_labels_stay_short():
     assert not long_labels
 
 
+def test_the_list_of_saved_shows_opens_in_binge_mode():
+    # Kodi also greys out a setting whose parent is disabled, as "Show a Skip button" is in Binge mode
+    setting = ROOT.find('.//setting[@id="keptIntros"]')
+    assert setting.get('parent') is None
+    assert not [dependency for dependency in setting.iter('dependency') if dependency.get('type') == 'enable']
+
+
 @pytest.mark.parametrize('path', glob.glob('resources/language/*/strings.po'))
 def test_category_names_fit_their_button(path):
     names = {entry.msgctxt: entry.msgstr or entry.msgid for entry in polib.pofile(path)}

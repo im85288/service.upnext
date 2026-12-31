@@ -163,7 +163,7 @@
                     <dependency type="enable" setting="bingeMode">false</dependency>
                 </dependencies>
             </setting>
-            <setting id="keptIntros" type="action" label="30665" help="30929" parent="enableSkipSegments">
+            <setting id="keptIntros" type="action" label="30665" help="30929">
                 <level>0</level>
                 <data>RunScript(service.upnext,kept_intros)</data>
                 <constraints>
