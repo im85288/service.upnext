@@ -27,7 +27,8 @@ The add-on has various settings to fine-tune the experience, however the default
   * "Offer the next movie in a set" (off by default) shows the popup near the end of a library movie that belongs to a Kodi movie set, with the set's next movie in release order. Nothing starts by itself, whatever the play-next, Binge mode and credits settings say: the next movie only plays with Watch now, and with Close or Back the current one plays on to its end (unless Close is set to stop)
   * Library episodes left early with Watch Now or the credits delay are marked as watched (enabled by default)
   * The number of episodes to play automatically before asking the user if they are still there (defaults to 3 episodes)
-  * Binge mode (off by default) turns on what a binge needs in one switch: intros and recaps are skipped, the next episode plays when nothing is selected, and playback moves on 10 seconds into the end credits (or after your own credits delay, if set). It overrides those settings while on and leaves them unchanged, so turning it off restores them. The "Are you still watching?" check still applies. Skipping and the credits timing need an add-on that marks those ranges (`skip_segments` and `notification_offset`); for other videos binge mode only plays the next episode at the end
+  * "Skip intros automatically" and "Skip recaps automatically" (off by default) skip the ranges an add-on marks, without the Skip button. "Show a note before skipping" shows a note for 3 seconds first: OK skips at once, Back cancels and then offers to always play the intro of that show. "Shows that keep their intro" has the list, where a show can be removed again. "Play the first intro of a season" shows the Skip button for a season's first episode instead
+  * Binge mode (off by default) turns on what a binge needs in one switch: intros and recaps are skipped (except the intros of shows that keep theirs), the next episode plays when nothing is selected, and playback moves on 10 seconds into the end credits (or after your own credits delay, if set). It overrides those settings while on and leaves them unchanged, so turning it off restores them. The "Are you still watching?" check still applies. Skipping and the credits timing need an add-on that marks those ranges (`skip_segments` and `notification_offset`); for other videos binge mode only plays the next episode at the end
 
 > NOTE: The add-on settings are found in the Kodi add-ons section, in the *Services* category.
 
@@ -41,7 +42,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 
 ## Releases
 
-### Unreleased
+### v1.7.0 (2026-12-31)
 - Show the popup when an add-on sends its data more than 5 seconds before its video starts, while the previous one still plays (@im85288)
 - Don't use the previous video's skip times or next episode when switching within seconds of its add-on data arriving (@im85288)
 - Mention the Classic style in the French, Italian and Simplified Chinese help of the popup style (@im85288)
