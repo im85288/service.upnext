@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr ""
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr ""
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr ""
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr ""
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr ""
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -294,6 +310,18 @@ msgstr ""
 
 msgctxt "#30659"
 msgid "Stop at the end of a season"
+msgstr ""
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr ""
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr ""
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
 msgstr ""
 
 msgctxt "#30700"
@@ -450,4 +478,16 @@ msgstr ""
 
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr ""
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr ""
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr ""
+
+msgctxt "#30929"
+msgid "Choose which shows have their intro skipped again. Their intros are also played in Binge mode."
 msgstr ""

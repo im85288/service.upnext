@@ -176,6 +176,9 @@ def run(argv):
     """Route to API method"""
     if len(argv) == 3 and argv[1] == 'test_window' and argv[2] == 'script-upnext-skip.xml':
         test_skip_button()
+    elif len(argv) == 2 and argv[1] == 'kept_intros':
+        import keptintros
+        keptintros.edit()
     elif len(argv) == 3 and argv[1] == 'test_window':
         test_popup(argv[2])
     else:
