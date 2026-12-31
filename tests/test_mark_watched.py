@@ -6,7 +6,7 @@ import pytest
 import api
 import playbackmanager
 import test_playbackmanager
-from test_playbackmanager import Stub
+from test_playbackmanager import PlayerStub
 
 run_popup = test_playbackmanager.run_popup  # share the popup fixture
 DELAY = playbackmanager.WATCHED_CHECK_DELAY
@@ -48,7 +48,7 @@ def manager(monkeypatch):
                         lambda: {'S01E07.mkv': 7, 'S01E08.mkv': 8, 'S01E09.mkv': 9}.get(playing['file']))
     instance = object.__new__(playbackmanager.PlaybackManager)
     instance._watched_checks = []  # pylint: disable=protected-access
-    instance.player = Stub(getPlayingFile=get_playing_file)
+    instance.player = PlayerStub(getPlayingFile=get_playing_file)
     instance.log = lambda *args, **kwargs: None
     instance.library, instance.clock, instance.settings, instance.playing = library, clock, settings, playing
     return instance

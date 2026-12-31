@@ -27,6 +27,7 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
         return ready
 
     class Player:
+        playing_file = player.UpNextPlayer.playing_file
         tracking = True
         last_file = 'episode.mkv' if processed else None
         state = Stub(played_in_a_row=1, current_tv_show_id=None, playing_next=True)
@@ -46,6 +47,9 @@ def run_monitor(monkeypatch, unavailable=None, processed=False, always_unavailab
 
         def set_last_file(self, filename):
             self.last_file = filename
+
+        def isPlaying(self):
+            return True
 
         def getPlayingFile(self):
             return value('filename', 'episode.mkv')
@@ -161,6 +165,7 @@ def sleeping_monitor():
             self.encoding = encoding
 
     class Player:
+        playing_file = player.UpNextPlayer.playing_file
         filename = 'episode.mkv'
         duration = 1200
         last_file = None
@@ -168,6 +173,9 @@ def sleeping_monitor():
 
         def __init__(self):
             self.state = Stub(played_in_a_row=1, current_tv_show_id=None)
+
+        def isPlaying(self):
+            return self.filename is not None
 
         def getPlayingFile(self):
             if self.filename is None:

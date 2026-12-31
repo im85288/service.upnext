@@ -5,6 +5,7 @@
 import pytest
 import xbmc
 import playbackmanager
+import player
 import stillwatching
 import upnext
 
@@ -12,6 +13,17 @@ import upnext
 class Stub:
     def __init__(self, **values):
         self.__dict__.update(values)
+
+
+class PlayerStub(Stub):
+    """A player that plays something for as long as its getPlayingFile() names a file"""
+    playing_file = player.UpNextPlayer.playing_file
+
+    def isPlaying(self):  # pylint: disable=invalid-name
+        try:
+            return bool(self.getPlayingFile())
+        except RuntimeError:
+            return False
 
 
 @pytest.fixture
@@ -37,8 +49,8 @@ def run_popup(monkeypatch):
 
         # Capture Stop from either the dialog's xbmc.Player or the manager's player.
         monkeypatch.setattr(xbmc.Player, 'stop', lambda self: record('stop'))
-        player = Stub(getPlayingFile=get_playing_file, stop=lambda: record('stop'), playnext=lambda: record('next-playlist'),
-                      pause=lambda: record('pause'))
+        player = PlayerStub(getPlayingFile=get_playing_file, stop=lambda: record('stop'), playnext=lambda: record('next-playlist'),
+                            pause=lambda: record('pause'))
         api = Stub(queue_next_item=lambda episode: queued,
                    dequeue_next_item=lambda: record('dequeue'), reset_addon_data=lambda: record('reset'),
                    has_addon_data=lambda: addon, play_addon_item=lambda: record('next-addon'),

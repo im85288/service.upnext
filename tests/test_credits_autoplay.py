@@ -9,7 +9,7 @@ import upnext
 import watchtimer
 from datetime import datetime, timedelta
 from watchtimer import WatchTimer
-from test_playbackmanager import Stub
+from test_playbackmanager import PlayerStub, Stub
 
 
 @pytest.mark.parametrize('offset,delay,play_time,total_time,expected', [
@@ -142,10 +142,10 @@ def run_credits(monkeypatch):
                 popups[0].onAction(92)
             return action == 'kodi-stops' and clock.ticks == 2
 
-        player = Stub(getTime=lambda: clock.time, getTotalTime=lambda: 200,
-                      getPlayingFile=lambda: clock.file, isPlaying=lambda: clock.active and clock.time < 200,
-                      stop=lambda: events.append('stop'), playnext=lambda: events.append('playlist-next'),
-                      pause=lambda: events.append('pause'))
+        player = PlayerStub(getTime=lambda: clock.time, getTotalTime=lambda: 200,
+                            getPlayingFile=lambda: clock.file, isPlaying=lambda: clock.active and clock.time < 200,
+                            stop=lambda: events.append('stop'), playnext=lambda: events.append('playlist-next'),
+                            pause=lambda: events.append('pause'))
 
         class Api(api.Api):
             def __init__(self):

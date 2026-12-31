@@ -87,12 +87,9 @@ class UpNextMonitor(Monitor):
                 continue
 
             last_file = self.player.get_last_file()
-            try:
-                current_file = self.player.getPlayingFile()
-            except RuntimeError:
-                current_file = None
-            if not current_file:  # Kodi names no file for a moment while a video starts
-                self.wait_for_player('player.getPlayingFile()')
+            current_file = self.player.playing_file()
+            if not current_file:
+                self.wait_for_player('a playing file')
                 continue
 
             if (current_file.startswith((
@@ -221,11 +218,10 @@ class UpNextMonitor(Monitor):
 
     def forget_file_handled_without_data(self):
         """Give the playing file another look when it was handled before its add-on data arrived"""
-        try:
-            playing_file = self.player.getPlayingFile()
-        except RuntimeError:
+        playing_file = self.player.playing_file()
+        if not playing_file:
             return
-        if playing_file and playing_file == self._handled_without_data == self.player.get_last_file():
+        if playing_file == self._handled_without_data == self.player.get_last_file():
             self.log('Add-on data arrived after the video was handled without it, checking it again', 2)
             self.player.set_last_file(None)
         self._handled_without_data = None
@@ -243,10 +239,10 @@ class UpNextMonitor(Monitor):
         closed = self._closed_popup
         if not closed:
             return
+        if self.player.playing_file() != closed['filename']:
+            self._closed_popup = None
+            return
         try:
-            if self.player.getPlayingFile() != closed['filename']:
-                self._closed_popup = None
-                return
             play_time, total_time = self.player.getTime(), self.player.getTotalTime()
         except RuntimeError:
             self._closed_popup = None
@@ -273,11 +269,9 @@ class UpNextMonitor(Monitor):
         self._wake_retries = 0
 
     def remember_playback(self, filename=None):
-        if filename is None:
-            try:
-                filename = self.player.getPlayingFile()
-            except RuntimeError:
-                return
+        filename = filename or self.player.playing_file()
+        if not filename:
+            return
         if (not self._playback_state
                 or self._playback_state['filename'] != filename
                 or self._playback_state['data'] != self.api.data
@@ -301,8 +295,8 @@ class UpNextMonitor(Monitor):
         if not self._wake_retries:
             return
         self._wake_retries -= 1
+        filename = self.player.playing_file()
         try:
-            filename = self.player.getPlayingFile()
             ready = bool(filename) and self.player.getTotalTime() > 0
         except RuntimeError:
             ready = False

@@ -51,6 +51,7 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
     class Player:
         tracking = True
         last_file = None
+        asked_while_idle = 0
         state = Stub(played_in_a_row=1, current_tv_show_id=None)
 
         def is_tracking(self):
@@ -71,8 +72,14 @@ def run_ticks(monkeypatch, ticks, addon_data=None, library=False, events=None, b
         def set_last_file(self, filename):
             self.last_file = filename
 
+        playing_file = player.UpNextPlayer.playing_file
+
+        def isPlaying(self):  # pylint: disable=invalid-name
+            return current()[0] is not None
+
         def getPlayingFile(self):  # pylint: disable=invalid-name
             if current()[0] is None:
+                self.asked_while_idle += 1  # Kodi logs an error each time
                 raise RuntimeError
             return current()[0]
 
