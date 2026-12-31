@@ -145,6 +145,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Az epizódok automatikusan a végükre ugranak.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Átugorjuk a főcímet"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Átugorjuk az összefoglalót"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Főcím lejátszása mindig"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Még nincs sorozat. Nyomd meg a Vissza gombot a főcím átugrása előtti értesítésnél, majd az OK-t ezen: „Főcím lejátszása mindig”."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -294,6 +310,18 @@ msgstr "A kijelölt „Bezár” gomb megnyomottnak számít"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Leállás az évad végén"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Értesítés az átugrás előtt"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Az évad első főcímének lejátszása"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Sorozatok, amelyek főcíme megmarad…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -450,3 +478,15 @@ msgstr "Ha a visszaszámlálás végén a „Bezár” van kijelölve, megnyomot
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Ne ajánlja fel és ne játssza le a következő részt, ha az új évadot kezd, sorozatmaraton módban sem. Lejátszási listákra nem vonatkozik, mert azok következő elemét a Kodi magától lejátssza."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Az automatikus átugrás előtt 3 másodperccel rövid értesítés jelenik meg. Az OK azonnal átugorja, a Vissza megszakítja, majd felajánlja a sorozat főcímének állandó lejátszását."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Az évad első epizódjának főcíménél az Átugrás gomb jelenik meg, utána a főcímek átugrása automatikus."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Vedd ki a pipát egy sorozat mellől, hogy a főcíme újra átugorható legyen. Ezeknek a sorozatoknak a főcíme Sorozatmaraton módban is látható."

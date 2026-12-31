@@ -44,7 +44,7 @@ def test_the_default_style_stays_fancy():
 
 def test_every_test_button_opens_a_window_on_disk():
     windows = [re.search(r'test_window,([^)]+)\)', node.findtext('data')).group(1)
-               for node in SETTINGS.iter('setting') if node.get('type') == 'action']
+               for node in SETTINGS.iter('setting') if node.get('type') == 'action' and node.get('id').startswith('test')]
     assert 'script-upnext-upnext-classic.xml' in windows and 'script-upnext-stillwatching-classic.xml' in windows
     for window in windows:
         assert os.path.isfile(os.path.join(SKIN, window)), window

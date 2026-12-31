@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]影集自動略過至底[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "即將跳過片頭"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "即將跳過前情提要"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "一律播放此片頭"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "還沒有影集。在跳過片頭前的提示出現時按返回，然後在「一律播放此片頭」上按確定。"
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "選取中的「關閉」視為已按下"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "在一季結束時停止"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "跳過前顯示提示"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "播放每季的第一個片頭"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "保留片頭的影集…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "倒數結束時若選取的是「關閉」，就視為已按下，而不
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "下一集若是新一季的開始，就不提供也不播放，連續觀看模式也一樣。不適用於播放清單，因為 Kodi 會自行播放清單的下一個項目。"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "自動跳過前 3 秒會顯示簡短提示。按確定立即跳過，按返回則取消，接著可選擇一律播放該影集的片頭。"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "每季第一集的片頭期間顯示跳過按鈕，之後自動跳過片頭。"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "取消勾選某部影集，即可再次跳過其片頭。這些影集的片頭在連續觀看模式下也會播放。"

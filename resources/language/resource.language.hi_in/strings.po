@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]एपिसोड अपने आप अंत तक पहुँच जाते हैं।[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "इंट्रो छोड़ा जा रहा है"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "रीकैप छोड़ा जा रहा है"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "यह इंट्रो हमेशा चलाएं"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "अभी कोई शो नहीं है। इंट्रो छोड़ने से पहले दिखने वाली सूचना पर वापस दबाएं, फिर “यह इंट्रो हमेशा चलाएं” पर OK दबाएं।"
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "चुना हुआ \"बंद करे\" दबाया हुआ
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "सीज़न के अंत में रुकें"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "छोड़ने से पहले सूचना दिखाएं"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "सीज़न का पहला इंट्रो चलाएं"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "शो जिनका इंट्रो चलता रहेगा…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "अगर उलटी गिनती समाप्त होने �
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "जब अगला एपिसोड नया सीज़न शुरू करता हो, तो उसका सुझाव न दें और उसे न चलाएं, लगातार देखने के मोड में भी नहीं। प्लेलिस्ट पर लागू नहीं होता, क्योंकि उनका अगला आइटम Kodi खुद चलाता है।"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "अपने आप छोड़ने से 3 सेकंड पहले एक छोटी सूचना दिखती है। OK तुरंत छोड़ता है, वापस इसे रद्द करता है और फिर उस शो का इंट्रो हमेशा चलाने का विकल्प देता है।"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "सीज़न के पहले एपिसोड के इंट्रो में छोड़ने का बटन दिखाएं, और उसके बाद इंट्रो अपने आप छोड़ें।"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "किसी शो का इंट्रो फिर से छोड़ने के लिए उसका चयन हटाएं। इन शो के इंट्रो लगातार देखने के मोड में भी चलते हैं।"

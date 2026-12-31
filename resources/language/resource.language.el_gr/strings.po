@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Τα επεισόδια μεταβαίνουν αυτόματα στο τέλος.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Παραλείπεται η εισαγωγή"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Παραλείπεται η ανακεφαλαίωση"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Να παίζει πάντα η εισαγωγή"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Καμία σειρά ακόμα. Πατήστε «Πίσω» στην ειδοποίηση πριν από την παράλειψη μιας εισαγωγής και μετά OK στο «Να παίζει πάντα η εισαγωγή»."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "Το επισημασμένο «Κλείσιμο» μετράει ως �
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Διακοπή στο τέλος μιας σεζόν"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Ειδοποίηση πριν από την παράλειψη"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Αναπαραγωγή πρώτης εισαγωγής της σεζόν"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Σειρές που κρατούν την εισαγωγή τους…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Αν το «Κλείσιμο» είναι επισημασμένο ότ�
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Να μην προτείνεται ούτε να αναπαράγεται το επόμενο επεισόδιο όταν ξεκινά νέα σεζόν, ούτε στη λειτουργία μαραθωνίου. Δεν ισχύει για λίστες αναπαραγωγής, καθώς το Kodi αναπαράγει μόνο του το επόμενο στοιχείο τους."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Μια σύντομη ειδοποίηση εμφανίζεται 3 δευτερόλεπτα πριν από την αυτόματη παράλειψη. Το OK παραλείπει αμέσως, το «Πίσω» ακυρώνει και μετά προτείνει να παίζει πάντα η εισαγωγή αυτής της σειράς."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Στο πρώτο επεισόδιο μιας σεζόν εμφανίζεται το κουμπί παράλειψης κατά την εισαγωγή, και μετά η εισαγωγή παραλείπεται αυτόματα."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Αποεπιλέξτε μια σειρά για να παραλείπεται ξανά η εισαγωγή της. Οι εισαγωγές αυτών των σειρών παίζουν και στη λειτουργία μαραθωνίου."

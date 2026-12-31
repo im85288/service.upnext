@@ -111,3 +111,8 @@ def mkdirs(path):
 def rmdir(path):
     ''' A reimplementation of the xbmcvfs rmdir() function '''
     return os.rmdir(path)
+
+
+def translatePath(path):
+    ''' A stub implementation of the xbmcvfs translatePath() function '''
+    return path.replace('special://userdata', 'tests/userdata')

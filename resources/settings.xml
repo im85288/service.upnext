@@ -132,6 +132,58 @@
                     <dependency type="enable" setting="bingeMode">false</dependency>
                 </dependencies>
             </setting>
+            <setting id="noteBeforeSkip" type="boolean" label="30661" help="30927" parent="enableSkipSegments">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+                <dependencies>
+                    <dependency type="visible">
+                        <and>
+                            <condition setting="enableSkipSegments">true</condition>
+                            <or>
+                                <condition setting="autoSkipIntro">true</condition>
+                                <condition setting="autoSkipRecap">true</condition>
+                            </or>
+                        </and>
+                    </dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
+            </setting>
+            <setting id="playFirstIntro" type="boolean" label="30663" help="30928" parent="enableSkipSegments">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+                <dependencies>
+                    <dependency type="visible">
+                        <and>
+                            <condition setting="enableSkipSegments">true</condition>
+                            <condition setting="autoSkipIntro">true</condition>
+                        </and>
+                    </dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
+            </setting>
+            <setting id="keptIntros" type="action" label="30665" help="30929">
+                <level>0</level>
+                <data>RunScript(service.upnext,kept_intros)</data>
+                <constraints>
+                    <allowempty>true</allowempty>
+                </constraints>
+                <control type="button" format="action">
+                    <close>false</close>
+                </control>
+                <dependencies>
+                    <dependency type="visible">
+                        <or>
+                            <condition setting="bingeMode">true</condition>
+                            <and>
+                                <condition setting="enableSkipSegments">true</condition>
+                                <condition setting="autoSkipIntro">true</condition>
+                            </and>
+                        </or>
+                    </dependency>
+                </dependencies>
+            </setting>
         </group>
     </category>
     <category id="countdown" label="30609" help="">

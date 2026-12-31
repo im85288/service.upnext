@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Серії автоматично переходять в кінець.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Пропускаємо вступ"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Пропускаємо переказ"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Завжди показувати цей вступ"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Серіалів ще немає. Натисніть «Назад» під час сповіщення перед пропуском вступу, а потім OK на «Завжди показувати цей вступ»."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -295,6 +311,18 @@ msgstr "Виділена кнопка \"Закрити\" рахується на
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Зупинитись наприкінці сезону"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Сповіщати перед пропуском"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Показувати перший вступ сезону"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Серіали, де вступ залишається…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -451,3 +479,15 @@ msgstr "Якщо наприкінці відліку кнопка \"Закрит
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Не пропонувати й не відтворювати першу серію нового сезону (навіть при \"Запійному перегляді\"). Не стосується списків відтворення, Kodi відтворює наступний елемент самостійно."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "За 3 секунди до автоматичного пропуску з’являється коротке сповіщення. OK пропускає одразу, «Назад» скасовує пропуск, а потім пропонує завжди показувати вступ цього серіалу."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Показувати кнопку пропуску під час вступу першої серії сезону, а далі пропускати вступ автоматично."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Зніміть позначку із серіалу, щоб його вступ знову пропускався. Вступи цих серіалів показуються й у режимі запійного перегляду."

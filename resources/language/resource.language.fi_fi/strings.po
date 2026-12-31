@@ -146,6 +146,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Päättää toiston automaattisesti jaksojen loppuun.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Ohitetaan alkutunnus"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Ohitetaan kertaus"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Näytä tämä alkutunnus aina"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Ei vielä sarjoja. Paina Takaisin, kun ilmoitus näkyy ennen alkutunnuksen ohitusta, ja sitten OK kohdassa ”Näytä tämä alkutunnus aina”."
+
 # ## SETTINGS
 msgctxt "#30500"
 msgid "Interface"
@@ -294,6 +310,18 @@ msgstr "Korostettu Sulje-painike tulkitaan painetuksi"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Pysähdy kauden lopussa"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Näytä ilmoitus ennen ohitusta"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Näytä kauden ensimmäinen alkutunnus"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Sarjat, joiden alkutunnus näytetään…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -450,3 +478,15 @@ msgstr "Jos Sulje-painike on korostettuna, kun laskuri päättyy, se tulkitaan p
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Älä tarjoa tai toista seuraavaa jaksoa, jos se aloittaa uuden kauden, ei myöskään maratontilassa. Ei koske soittolistoja, koska Kodi toistaa niiden seuraavan kohteen itse."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Lyhyt ilmoitus näkyy 3 sekuntia ennen automaattista ohitusta. OK ohittaa heti, Takaisin peruu ohituksen ja tarjoaa sitten, että sarjan alkutunnus näytetään aina."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Näytä ohituspainike kauden ensimmäisen jakson alkutunnuksen aikana ja ohita alkutunnus sen jälkeen automaattisesti."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Poista sarjan valinta, niin sen alkutunnus ohitetaan taas. Näiden sarjojen alkutunnukset näytetään myös maratontilassa."

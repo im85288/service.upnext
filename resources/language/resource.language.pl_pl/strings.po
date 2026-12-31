@@ -145,6 +145,22 @@ msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Odcinki są automatycznie przewijane do końca.[/I]"
 
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Pomijanie czołówki"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Pomijanie podsumowania"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Zawsze odtwarzaj tę czołówkę"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Nie ma jeszcze seriali. Naciśnij Wstecz przy powiadomieniu przed pominięciem czołówki, a potem OK na „Zawsze odtwarzaj tę czołówkę”."
+
 
 ### SETTINGS
 msgctxt "#30500"
@@ -294,6 +310,18 @@ msgstr "Podświetlone „Zamknij” liczy się jako naciśnięte"
 msgctxt "#30659"
 msgid "Stop at the end of a season"
 msgstr "Zatrzymaj na końcu sezonu"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Powiadomienie przed pominięciem"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Odtwarzaj pierwszą czołówkę sezonu"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Seriale z zachowaną czołówką…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -450,3 +478,15 @@ msgstr "Jeśli po zakończeniu odliczania podświetlone jest „Zamknij”, licz
 msgctxt "#30926"
 msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr "Nie proponuj ani nie odtwarzaj następnego odcinka, gdy zaczyna on nowy sezon, nawet w trybie maratonu. Nie dotyczy playlist, ponieważ ich następną pozycję Kodi odtwarza samo."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Krótkie powiadomienie pojawia się 3 sekundy przed automatycznym pominięciem. OK pomija od razu, Wstecz anuluje, a potem pozwala zawsze odtwarzać czołówkę tego serialu."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Pokazuj przycisk Pomiń podczas czołówki pierwszego odcinka sezonu, a potem pomijaj czołówkę automatycznie."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Odznacz serial, aby jego czołówka znów była pomijana. Czołówki tych seriali są odtwarzane także w trybie maratonu."
