@@ -194,7 +194,7 @@ msgstr "Количество серий перед вопросом \"Все е�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Время в секундах для отображения уведомления"
+msgstr "Обратный отсчёт"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Отключить Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Уровень логирования"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Для разработчика"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

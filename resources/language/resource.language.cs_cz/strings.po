@@ -194,7 +194,7 @@ msgstr "Počet epizod před zobrazením dotazu \"Stále sleduješ?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Počet sekund zobrazení upozornění"
+msgstr "Délka odpočtu"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Vypnout plugin Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Úroveň logování"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Vývojář"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

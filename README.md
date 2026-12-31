@@ -46,6 +46,7 @@ For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integrati
 - Don't use the previous video's skip times or next episode when switching within seconds of its add-on data arriving (@im85288)
 - Mention the Classic style in the French, Italian and Simplified Chinese help of the popup style (@im85288)
 - Fix the repeated "Kodi is not playing any file" errors in the log while nothing plays (@im85288)
+- Give the settings for intros and recaps, the countdown length and "Are you still watching?" their own categories, so they are easier to find. Your settings stay as they are (@im85288)
 
 ### v1.6.5 (2026-12-29)
 - Don't use the previous video's skip times after switching to another video without stopping, which could show its Skip button or skip the start (@im85288)

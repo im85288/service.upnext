@@ -308,10 +308,6 @@ msgctxt "#30705"
 msgid "Log level"
 msgstr ""
 
-msgctxt "#30800"
-msgid "Developer"
-msgstr ""
-
 msgctxt "#30801"
 msgid "Test how the user interface looks"
 msgstr ""

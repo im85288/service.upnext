@@ -194,7 +194,7 @@ msgstr "Antal avsnitt innan frågan \"Tittar du fortfarande?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Antal sekunder som aviseringen ska synas"
+msgstr "Nedräkningslängd"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Inaktivera Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Loggnivå"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Utvecklare"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

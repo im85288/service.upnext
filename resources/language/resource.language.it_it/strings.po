@@ -194,7 +194,7 @@ msgstr "Numero di episodi prima della richiesta \"Ancora qui?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Durata in secondi per la visualizzazione della notifica"
+msgstr "Conto alla rovescia"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -307,10 +307,6 @@ msgstr "Disattiva Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Livello di log"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Sviluppatore"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

@@ -194,7 +194,7 @@ msgstr "Αριθμός επεισοδίων πριν από την ερώτησ�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Διάρκεια σε δευτερόλεπτα για την απεικόνιση της ειδοποίησης"
+msgstr "Αντίστροφη μέτρηση"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -230,7 +230,7 @@ msgstr "Μετάβαση στο επόμενο κατά τους τίτλους 
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr "Εισαγωγές και ανακεφαλαιώσεις"
+msgstr "Εισαγωγές & περιλήψεις"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
@@ -307,10 +307,6 @@ msgstr "Απενεργοποίηση επομένου"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Επίπεδο καταγραφής"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Προγραμματιστής"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

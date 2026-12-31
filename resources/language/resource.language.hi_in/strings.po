@@ -194,7 +194,7 @@ msgstr "\"मौजूद?\" से पहले एपिसोड की स�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "सूचना दिखाने के लिए सेकंड में अवधि"
+msgstr "उलटी गिनती की अवधि"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -282,7 +282,7 @@ msgstr "इन सेटिंग्स की परवाह किए बि�
 
 msgctxt "#30653"
 msgid "Are you still watching?"
-msgstr "क्या आप अब भी देख रहे हैं?"
+msgstr "अब भी देख रहे हैं?"
 
 msgctxt "#30655"
 msgid "Offer the next movie in a set"
@@ -307,10 +307,6 @@ msgstr "अगला अक्षम करें"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "जानकारी का स्तर"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "विकासक"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

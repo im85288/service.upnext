@@ -195,7 +195,7 @@ msgstr "Număr de episoade înainte de a întreba <Mai sunteți aici?>"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Durata de afișare a notificării (în secunde)"
+msgstr "Numărătoare inversă"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -308,10 +308,6 @@ msgstr "Dezactivează <Urmează>"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Nivel jurnal"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Dezvoltator"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

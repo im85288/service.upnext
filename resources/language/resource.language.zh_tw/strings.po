@@ -308,10 +308,6 @@ msgctxt "#30705"
 msgid "Log level"
 msgstr "紀錄層級"
 
-msgctxt "#30800"
-msgid "Developer"
-msgstr "開發者"
-
 msgctxt "#30801"
 msgid "Test how the user interface looks"
 msgstr "測試使用者介面外觀"

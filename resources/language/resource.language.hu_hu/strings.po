@@ -193,7 +193,7 @@ msgstr "Epizódok a még nézed kérdés és a leállás előtt"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Végén mikor jelenik meg az értesítés (mp)"
+msgstr "Visszaszámlálás hossza"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -306,10 +306,6 @@ msgstr "Up Next kikapcsolása"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Naplózási szint"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Fejlesztő"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"

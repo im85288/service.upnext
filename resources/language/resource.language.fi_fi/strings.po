@@ -193,7 +193,7 @@ msgstr "\"Katseletko vielä?\" -ilmoitusta edeltävä jaksomäärä"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Ilmoituksen näyttöaika sekunteina"
+msgstr "Laskurin pituus"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -229,7 +229,7 @@ msgstr "Siirry eteenpäin lopputekstien aikana"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr "Alkutunnukset ja kertaukset"
+msgstr "Alkutunnus ja kertaus"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
@@ -306,10 +306,6 @@ msgstr "Poista Up Next käytöstä"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Lokitietojen laajuus"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Kehittäjä"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
