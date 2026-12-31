@@ -85,6 +85,8 @@ def test_dependencies_and_parents_name_real_settings():
     ('enableSkipSegments autoSkipRecap', 'autoSkipIntro autoSkipRecap noteBeforeSkip'),
     ('enableSkipSegments autoSkipIntro', 'autoSkipIntro autoSkipRecap noteBeforeSkip playFirstIntro keptIntros'),
     ('autoSkipIntro autoSkipRecap', ''),
+    ('bingeMode', 'keptIntros'),  # it plays the intros of these shows as well
+    ('bingeMode enableSkipSegments', 'autoSkipIntro autoSkipRecap keptIntros'),
 ])
 def test_skip_settings_show_when_they_apply(switched_on, shown):
     category = ROOT.find('.//category[@id="skip"]')

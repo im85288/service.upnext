@@ -174,10 +174,13 @@
                 </control>
                 <dependencies>
                     <dependency type="visible">
-                        <and>
-                            <condition setting="enableSkipSegments">true</condition>
-                            <condition setting="autoSkipIntro">true</condition>
-                        </and>
+                        <or>
+                            <condition setting="bingeMode">true</condition>
+                            <and>
+                                <condition setting="enableSkipSegments">true</condition>
+                                <condition setting="autoSkipIntro">true</condition>
+                            </and>
+                        </or>
                     </dependency>
                 </dependencies>
             </setting>
